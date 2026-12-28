@@ -24,8 +24,6 @@ button{background:transparent;color:inherit;border:1px solid #8fa5bb;border-radi
 .center{text-align:center}
 .big{font-size:3.3vw;margin:.4em 0}
 .hero{font-size:5vw;margin:.15em 0}
-.pregame .side{flex-direction:column;font-size:2.6vw;text-align:center}
-.pregame .side img{width:15vw}
 .row{border-bottom:1px solid #ffffff1f;padding:.65vh .6vw;min-height:5vh}
 .row:nth-child(even){background:#ffffff08}
 .row span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -36,14 +34,70 @@ button{background:transparent;color:inherit;border:1px solid #8fa5bb;border-radi
 .stats small,footer{color:#afc5dc;font-size:1.05vw}
 footer{border-top:3px solid #ffca42;padding-top:1.5vh}
 .warn{color:#ffc279}
+#view-pre{display:none;position:relative;flex:1}
+#view-pre.active{display:block}
+#view-pre.active + #board{display:none}
+.pre-feed-stage{position:absolute;inset:0;width:100%;height:100%;grid-column:1/-1;overflow:hidden;border-radius:14px}
+.pre-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .7s ease;display:flex;flex-direction:column;justify-content:center}
+.pre-slide.active{opacity:1;pointer-events:auto}
+.pre-video{width:100%;height:100%;object-fit:cover;background:#000;border-radius:14px}
+.countdown-box{text-align:center;margin-bottom:5vh}
+.phase-label,.card-title{color:#fec524;text-transform:uppercase;letter-spacing:.09em}
+.countdown-digits{font-size:min(10vw,18vh);font-weight:900;letter-spacing:-.035em}
+#tipInfo{color:#cbdded;font-size:1.7vw}
+.match-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:linear-gradient(115deg,#183956,#0d223c);border:1px solid #ffffff30;border-radius:14px;padding:1.6vw;display:flex;flex-direction:column}
+.card-title{display:flex;justify-content:space-between;font-size:1.22vw;border-bottom:1px solid #ffffff30;padding-bottom:1.5vh;margin-bottom:1.5vh}
+.match-cards .mvp-lines{display:flex;align-items:center;gap:1.5vw;font-size:2.15vw}
+.match-cards img{width:8vw;height:8vw;object-fit:contain}
+.match-cards small{display:block;font-size:1.35vw;color:#bdd3ed;margin-top:1vh}
+.welcome{height:100%;justify-content:center;text-align:center;gap:3vh}
+.welcome img{height:20vh;width:auto;object-fit:contain;margin:0 auto}
+.mvp-big{font-size:4vw}
+.welcome .mvp-lines{font-size:2.25vw;line-height:1.65;color:#f5f7fb}
+.welcome span{color:#fec524}
 </style>
 <main>
 <header><div class="side"><img src="assets/venue-logo.png" alt="Paradise Tavern">Nuggets &nbsp; <span class="gold">Game Center</span></div><button onclick="document.documentElement.requestFullscreen()">Full screen</button></header>
+<!-- 1. PRE-GAME CONTINUOUS FEED -->
+<section class="main" id="view-pre">
+ <div class="pre-feed-stage">
+  <div class="pre-slide active" id="preSlide0">
+   <div class="countdown-box">
+    <div class="phase-label" id="phaseLabel">TIP-OFF COUNTDOWN</div>
+    <div class="countdown-digits" id="countdownDigits">00:00:00</div>
+    <div id="tipInfo"></div>
+   </div>
+   <div class="match-cards">
+    <div class="card">
+     <div class="card-title"><span>Home Matchup &amp; Standings</span><span id="homeStreak"></span></div>
+     <div id="preHomeInfo" class="mvp-lines"></div>
+    </div>
+    <div class="card">
+     <div class="card-title"><span>Away Matchup &amp; Standings</span><span id="awayStreak"></span></div>
+     <div id="preAwayInfo" class="mvp-lines"></div>
+    </div>
+   </div>
+  </div>
+  <div class="pre-slide" id="preSlide1">
+   <video id="preBumperVideo" muted playsinline preload="auto" class="pre-video"></video>
+  </div>
+  <div class="pre-slide" id="preSlide2">
+   <div class="card welcome">
+    <img src="../paradise-logo.png" alt="Paradise Tavern">
+    <div class="mvp-big">WELCOME TO GAME NIGHT</div>
+    <div class="mvp-lines">Happy Hour Daily 3–6 PM &bull; Cold Drafts &bull; Game Sound On<br>
+     <span>9239 Park Meadows Dr, Lone Tree, CO 80124</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 <div id="board" class="center">Loading Denver schedule…</div>
 <footer><span id="next"></span><span id="feed">ESPN • Mountain Time</span></footer>
 </main>
 <script>
-const LOCAL_BUMPER_MP4 = "./paradise-logo.mp4";
+const LOCAL_BUMPER_MP4 = "../paradise-logo.mp4";
 const board=document.querySelector('#board'),feed=document.querySelector('#feed'),next=document.querySelector('#next')
 const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fmt=(date,opts)=>new Date(date).toLocaleString('en-US',{...opts,timeZone:'America/Denver'})
@@ -67,6 +121,8 @@ function players(box,t){
 }
 function render(e,g){
  const c=g?.header.competitions[0],s=c?.status,pre=!s||s.type.state==='pre',box=g?.boxscore||{}
+ if(pre){renderPre(e,g);return}
+ hidePre()
  const teams=['away','home'].map(side=>e.competitors.find(t=>t.homeAway===side))
  const side=t=>'<div class="side">'+(/^https:\/\/a\.espncdn\.com\//.test(t.logo)?'<img alt="" src="'+esc(t.logo)+'" onerror="this.style.visibility=\'hidden\'">':'')+
  '<span>'+esc(t.name)+'</span>'+(pre?'':'<div class="score">'+esc(c.competitors.find(x=>x.team.abbreviation===t.abbr)?.score)+'</div>')+'</div>'
@@ -75,7 +131,6 @@ function render(e,g){
  board.className=pre?'pregame':''
  board.innerHTML=(pre?'<div class="center"><div class="tag">'+esc(e.venue)+'</div><div class="hero">'+day(e.date)+'</div></div>':'')+
  '<div class="match">'+side(teams[0])+'<div class="center"><div class="tag">'+esc(state)+'</div><div class="big">'+esc(clock)+'</div>'+(pre?'MT':esc(day(e.date)))+'</div>'+side(teams[1])+'</div>'
- if(pre)return
  const stat=(t,key)=>esc(box.teams?.find(x=>x.team.abbreviation===t.abbr)?.statistics?.find(x=>x.name===key)?.displayValue)
  board.innerHTML+='<div class="teams">'+teams.map(t=>players(box,t)).join('')+'</div><div class="stats">'+
  Object.entries({assists:'ASSISTS',totalRebounds:'REBOUNDS',fieldGoalPct:'FG %',totalTurnovers:'TURNOVERS'}).map(([k,label])=>'<div>'+stat(teams[0],k)+'<small>'+label+'</small>'+stat(teams[1],k)+'</div>').join('')+'</div>'
@@ -92,17 +147,16 @@ async function poll(){
   }catch(err){if(!games.length)throw err;stale=true}
  }
  const e=pin?games.find(x=>x.id===pin):games.find(x=>Date.parse(x.date)>now-6*3600000&&x.id!==finished)
- if(!e){lastView=null;board.textContent=pin?'Game ID missing from schedule':'Waiting for the next Nuggets schedule';next.textContent='';feed.textContent='ESPN • Schedule';return}
+ if(!e){hidePre();lastView=null;board.textContent=pin?'Game ID missing from schedule':'Waiting for the next Nuggets schedule';next.textContent='';feed.textContent='ESPN • Schedule';return}
  const upcoming=games[games.indexOf(e)+1]
  next.textContent=upcoming?'Up next   •   '+upcoming.shortName+'   /   '+day(upcoming.date)+'   /   '+time(upcoming.date)+' MT':'Denver Nuggets'
  if(current!==e.id){current=e.id;lastGood='';lastView=null;render(e)}
  const until=Date.parse(e.date)-now
- if(until>3600000&&!pin){delay=Math.min(300000,until-3600000+1000);feed.textContent=stale?'Schedule refresh delayed':'ESPN • Schedule';feed.className=stale?'warn':'';return}
  const g=await get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+encodeURIComponent(e.id))
  const s=g.header.competitions[0].status.type
  render(e,g);lastView=[e,g];failures=0;lastGood=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})
  feed.className=stale?'warn':'';feed.textContent=(stale?'Schedule delayed • ':'')+'ESPN • Checked '+lastGood+' MT'
- delay=s.state==='in'?10000:s.state==='post'?300000:until<600000?15000:60000
+ delay=s.state==='in'?10000:s.state==='post'?300000:until<600000?15000:until>3600000?300000:60000
  if(s.completed&&!pin&&until < -4*3600000)finished=e.id
  }catch(err){
  feed.className='warn';feed.textContent='Feed unavailable • Retrying'+(lastGood?' • Last check '+lastGood+' MT':'')
@@ -110,7 +164,78 @@ async function poll(){
  delay=Math.min(60000,5000*2**Math.min(4,failures++))
  }finally{setTimeout(poll,delay)}
 }
-setInterval(()=>{if(lastView)render(...lastView)},12000)
+setInterval(()=>{if(lastView&&!pre.classList.contains("active"))render(...lastView)},12000)
+const pre=document.getElementById('view-pre')
+const vid=document.getElementById('preBumperVideo')
+vid.src=LOCAL_BUMPER_MP4
+let preSlideIdx=0,preTimer=null,tip=0,phase='',generation=0
+function stopSlide(){
+ generation++
+ clearTimeout(preTimer)
+ vid.onended=vid.onerror=vid.onplaying=vid.onwaiting=null
+ vid.pause()
+}
+function hidePre(){
+ if(!pre.classList.contains('active'))return
+ pre.classList.remove('active')
+ stopSlide()
+}
+function showPreSlide(idx){
+ stopSlide()
+ if(!pre.classList.contains('active'))return
+ const slides=pre.querySelectorAll('.pre-slide')
+ preSlideIdx=idx%slides.length
+ slides.forEach((s,i)=>{
+  s.classList.toggle('active',i===preSlideIdx)
+  s.setAttribute('aria-hidden',String(i!==preSlideIdx))
+ })
+ const token=generation
+ const advance=()=>{if(token===generation)showPreSlide(preSlideIdx+1)}
+ if(preSlideIdx!==1){
+  preTimer=setTimeout(advance,12000)
+  return
+ }
+ const guard=()=>{clearTimeout(preTimer);preTimer=setTimeout(advance,14000)}
+ vid.onended=advance
+ vid.onerror=advance
+ vid.onwaiting=guard
+ vid.onplaying=()=>clearTimeout(preTimer)
+ guard()
+ vid.muted=true
+ vid.currentTime=0
+ vid.play().catch(advance)
+}
+function countdown(){
+ if(!pre.classList.contains('active'))return
+ const n=Math.max(0,Math.ceil((tip-Date.now())/1000))
+ document.getElementById('phaseLabel').textContent=phase||(n?'TIP-OFF COUNTDOWN':'AWAITING TIP-OFF')
+ document.getElementById('countdownDigits').textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')
+}
+function renderPre(e,g){
+ const c=g?.header.competitions[0],status=c?.status?.type
+ const restart=!pre.classList.contains('active')||pre.dataset.event!==e.id
+ pre.dataset.event=e.id
+ tip=Date.parse(e.date)
+ phase=status&&status.name!=='STATUS_SCHEDULED'?status.description:''
+ document.getElementById('tipInfo').textContent=[day(e.date),time(e.date)+' MT',e.venue].filter(Boolean).join('   •   ')
+ for(const t of e.competitors){
+  const home=t.homeAway==='home'
+  const team=c?.competitors.find(x=>x.team.abbreviation===t.abbr)
+  const group=g?.standings?.groups?.find(x=>x.standings?.entries?.some(y=>y.id===team?.id))
+  const rows=group?.standings.entries||[]
+  const rank=rows.findIndex(x=>x.id===team?.id)
+  const stat=k=>rows[rank]?.stats?.find(x=>x.name===k)?.displayValue
+  const record=team?.record?.find(x=>x.type==='total')?.summary
+  const detail=[record,rank>=0&&group.divisionHeader?'#'+(rank+1)+' '+group.divisionHeader:''].filter(Boolean)
+  document.getElementById(home?'homeStreak':'awayStreak').textContent=stat('streak')||''
+  const logo=/^https:\/\/a\.espncdn\.com\//.test(t.logo)?'<img alt="" src="'+esc(t.logo)+'" onerror="this.hidden=true">':''
+  document.getElementById(home?'preHomeInfo':'preAwayInfo').innerHTML=logo+'<div>'+esc(t.name)+'<small>'+esc(detail.join(' • ')||t.abbr)+'</small></div>'
+ }
+ pre.classList.add('active')
+ countdown()
+ if(restart)showPreSlide(0)
+}
+setInterval(countdown,1000)
 poll()
 </script>
 </html>
