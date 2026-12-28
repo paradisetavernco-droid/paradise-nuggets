@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuggets Game Center | Paradise Tavern</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#193f62,transparent 65%),#061326;color:#f5f9ff;font:700 1.5vw Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{min-height:100vh;padding:2vh 3vw;display:flex;flex-direction:column;gap:2vh}
+header,footer,.row,.side{display:flex;align-items:center;justify-content:space-between}
+header,footer,.tag{font-size:1.15vw;text-transform:uppercase;letter-spacing:.13em}
+header{border-bottom:2px solid #ffffff33;padding-bottom:1.5vh}
+header img{height:8vh;background:white;border-radius:6px;padding:.4vh;margin-right:1.4vw}
+button{background:transparent;color:inherit;border:1px solid #8fa5bb;border-radius:5px;padding:.6em 1em;font:inherit;cursor:pointer}
+:fullscreen button{display:none}
+.gold,.tag,strong{color:#ffca42}
+#board{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:2vh}
+.match,.teams,.stats{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.match{grid-template-columns:1fr 18vw 1fr;gap:1vw;align-items:center}
+.side{gap:1vw;font-size:2vw;text-transform:uppercase;line-height:1.08}
+.side img{width:6vw}
+.side:last-child{flex-direction:row-reverse;text-align:right}
+.score{font-size:6vw;letter-spacing:-.05em}
+.center{text-align:center}
+.big{font-size:3.3vw;margin:.4em 0}
+.hero{font-size:5vw;margin:.15em 0}
+.pregame .side{flex-direction:column;font-size:2.6vw;text-align:center}
+.pregame .side img{width:15vw}
+.row{border-bottom:1px solid #ffffff1f;padding:.65vh .6vw;min-height:5vh}
+.row:nth-child(even){background:#ffffff08}
+.row span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row span:not(:first-child){width:5vw;text-align:right}
+.row b{display:inline-block;width:3vw;color:#91accb}
+.stats{grid-template-columns:repeat(4,1fr);gap:1vw}
+.stats div{background:#112b47;padding:1.8vh 1vw;display:flex;justify-content:space-between;align-items:center;font-size:1.8vw}
+.stats small,footer{color:#afc5dc;font-size:1.05vw}
+footer{border-top:3px solid #ffca42;padding-top:1.5vh}
+.warn{color:#ffc279}
+</style>
+<main>
+<header><div class="side"><img src="assets/venue-logo.png" alt="Paradise Tavern">Nuggets &nbsp; <span class="gold">Game Center</span></div><button onclick="document.documentElement.requestFullscreen()">Full screen</button></header>
+<div id="board" class="center">Loading Denver schedule…</div>
+<footer><span id="next"></span><span id="feed">ESPN • Mountain Time</span></footer>
+</main>
+<script>
+const board=document.querySelector('#board'),feed=document.querySelector('#feed'),next=document.querySelector('#next')
+const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=(date,opts)=>new Date(date).toLocaleString('en-US',{...opts,timeZone:'America/Denver'})
+const day=d=>fmt(d,{weekday:'short',month:'short',day:'numeric'}),time=d=>fmt(d,{hour:'numeric',minute:'2-digit'})
+const pin=new URLSearchParams(location.search).get('event')
+let games=[],lastSync=0,current='',finished='',lastGood='',lastView,failures=0
+async function get(url){
+ const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(9000)})
+ if(!res.ok)throw Error(res.status)
+ return res.json()
+}
+function players(box,t){
+ const data=box.players?.find(p=>p.team.abbreviation===t.abbr)?.statistics?.[0]
+ const list=(data?.athletes||[]).filter(p=>!p.didNotPlay&&p.stats?.length)
+ const value=(p,k)=>p.stats[data.keys.indexOf(k)]||'0'
+ list.sort((a,b)=>Number(value(b,'points'))-Number(value(a,'points')))
+ const pages=Math.ceil(list.length/6)||1,start=Math.floor(Date.now()/12000)%pages*6
+ return '<section><div class="row tag"><span>'+esc(t.abbr)+' • Players '+(start/6+1)+'/'+pages+'</span><span>PTS</span><span>REB</span><span>AST</span><span>FLS</span></div>'+
+ (list.slice(start,start+6).map(p=>'<div class="row"><span><b>'+esc(p.athlete.jersey||'')+'</b>'+esc(p.athlete.shortName||p.athlete.displayName)+'</span>'+
+ ['points','rebounds','assists','fouls'].map(k=>'<span>'+esc(value(p,k))+'</span>').join('')+'</div>').join('')||'<p>Awaiting player stats</p>')+'</section>'
+}
+function render(e,g){
+ const c=g?.header.competitions[0],s=c?.status,pre=!s||s.type.state==='pre',box=g?.boxscore||{}
+ const teams=['away','home'].map(side=>e.competitors.find(t=>t.homeAway===side))
+ const side=t=>'<div class="side">'+(/^https:\/\/a\.espncdn\.com\//.test(t.logo)?'<img alt="" src="'+esc(t.logo)+'" onerror="this.style.visibility=\'hidden\'">':'')+
+ '<span>'+esc(t.name)+'</span>'+(pre?'':'<div class="score">'+esc(c.competitors.find(x=>x.team.abbreviation===t.abbr)?.score)+'</div>')+'</div>'
+ const state=pre?(s&&s.type.name!=='STATUS_SCHEDULED'?s.type.description:'Tipoff'):s.type.state==='post'?'Game complete':s.type.description
+ const clock=pre?time(e.date):s.type.state==='post'?s.type.shortDetail:s.type.shortDetail||s.displayClock
+ board.className=pre?'pregame':''
+ board.innerHTML=(pre?'<div class="center"><div class="tag">'+esc(e.venue)+'</div><div class="hero">'+day(e.date)+'</div></div>':'')+
+ '<div class="match">'+side(teams[0])+'<div class="center"><div class="tag">'+esc(state)+'</div><div class="big">'+esc(clock)+'</div>'+(pre?'MT':esc(day(e.date)))+'</div>'+side(teams[1])+'</div>'
+ if(pre)return
+ const stat=(t,key)=>esc(box.teams?.find(x=>x.team.abbreviation===t.abbr)?.statistics?.find(x=>x.name===key)?.displayValue)
+ board.innerHTML+='<div class="teams">'+teams.map(t=>players(box,t)).join('')+'</div><div class="stats">'+
+ Object.entries({assists:'ASSISTS',totalRebounds:'REBOUNDS',fieldGoalPct:'FG %',totalTurnovers:'TURNOVERS'}).map(([k,label])=>'<div>'+stat(teams[0],k)+'<small>'+label+'</small>'+stat(teams[1],k)+'</div>').join('')+'</div>'
+}
+async function poll(){
+ let delay=60000,stale=false
+ try{
+ const now=Date.now()
+ if(now-lastSync>=900000){
+  try{
+   const data=await get('schedule.json')
+   if(data.team!=='DEN'||!data.events.length)throw Error()
+   games=data.events;lastSync=now
+  }catch(err){if(!games.length)throw err;stale=true}
+ }
+ const e=pin?games.find(x=>x.id===pin):games.find(x=>Date.parse(x.date)>now-6*3600000&&x.id!==finished)
+ if(!e){lastView=null;board.textContent=pin?'Game ID missing from schedule':'Waiting for the next Nuggets schedule';next.textContent='';feed.textContent='ESPN • Schedule';return}
+ const upcoming=games[games.indexOf(e)+1]
+ next.textContent=upcoming?'Up next   •   '+upcoming.shortName+'   /   '+day(upcoming.date)+'   /   '+time(upcoming.date)+' MT':'Denver Nuggets'
+ if(current!==e.id){current=e.id;lastGood='';lastView=null;render(e)}
+ const until=Date.parse(e.date)-now
+ if(until>3600000&&!pin){delay=Math.min(300000,until-3600000+1000);feed.textContent=stale?'Schedule refresh delayed':'ESPN • Schedule';feed.className=stale?'warn':'';return}
+ const g=await get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+encodeURIComponent(e.id))
+ const s=g.header.competitions[0].status.type
+ render(e,g);lastView=[e,g];failures=0;lastGood=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})
+ feed.className=stale?'warn':'';feed.textContent=(stale?'Schedule delayed • ':'')+'ESPN • Checked '+lastGood+' MT'
+ delay=s.state==='in'?10000:s.state==='post'?300000:until<600000?15000:60000
+ if(s.completed&&!pin&&until < -4*3600000)finished=e.id
+ }catch(err){
+ feed.className='warn';feed.textContent='Feed unavailable • Retrying'+(lastGood?' • Last check '+lastGood+' MT':'')
+ if(!games.length)board.textContent='Waiting for schedule'
+ delay=Math.min(60000,5000*2**Math.min(4,failures++))
+ }finally{setTimeout(poll,delay)}
+}
+setInterval(()=>{if(lastView)render(...lastView)},12000)
+poll()
+</script>
+</html>

@@ -1,0 +1,1727 @@
+{
+  "team": "DEN",
+  "events": [
+    {
+      "id": "401909094",
+      "date": "2026-10-23T01:30Z",
+      "name": "Denver Nuggets at Oklahoma City Thunder",
+      "shortName": "DEN @ OKC",
+      "venue": "Paycom Center",
+      "competitors": [
+        {
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909859",
+      "date": "2026-10-25T01:00Z",
+      "name": "New Orleans Pelicans at Denver Nuggets",
+      "shortName": "NO @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "NO",
+          "name": "New Orleans Pelicans",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+        }
+      ]
+    },
+    {
+      "id": "401909876",
+      "date": "2026-10-27T02:00Z",
+      "name": "Golden State Warriors at Denver Nuggets",
+      "shortName": "GS @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "GS",
+          "name": "Golden State Warriors",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+        }
+      ]
+    },
+    {
+      "id": "401909889",
+      "date": "2026-10-29T00:00Z",
+      "name": "Denver Nuggets at New Orleans Pelicans",
+      "shortName": "DEN @ NO",
+      "venue": "Smoothie King Center",
+      "competitors": [
+        {
+          "abbr": "NO",
+          "name": "New Orleans Pelicans",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909286",
+      "date": "2026-10-31T02:00Z",
+      "name": "Denver Nuggets at Phoenix Suns",
+      "shortName": "DEN @ PHX",
+      "venue": "Mortgage Matchup Center",
+      "competitors": [
+        {
+          "abbr": "PHX",
+          "name": "Phoenix Suns",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909918",
+      "date": "2026-11-03T02:00Z",
+      "name": "Portland Trail Blazers at Denver Nuggets",
+      "shortName": "POR @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "POR",
+          "name": "Portland Trail Blazers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+        }
+      ]
+    },
+    {
+      "id": "401909931",
+      "date": "2026-11-05T02:00Z",
+      "name": "Toronto Raptors at Denver Nuggets",
+      "shortName": "TOR @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "TOR",
+          "name": "Toronto Raptors",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+        }
+      ]
+    },
+    {
+      "id": "401909938",
+      "date": "2026-11-07T22:00Z",
+      "name": "Denver Nuggets at Indiana Pacers",
+      "shortName": "DEN VS IND",
+      "venue": "Arena CDMX",
+      "competitors": [
+        {
+          "abbr": "IND",
+          "name": "Indiana Pacers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909957",
+      "date": "2026-11-10T01:30Z",
+      "name": "Denver Nuggets at Houston Rockets",
+      "shortName": "DEN @ HOU",
+      "venue": "Toyota Center (Houston)",
+      "competitors": [
+        {
+          "abbr": "HOU",
+          "name": "Houston Rockets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909970",
+      "date": "2026-11-12T01:00Z",
+      "name": "Denver Nuggets at Memphis Grizzlies",
+      "shortName": "DEN @ MEM",
+      "venue": "FedExForum",
+      "competitors": [
+        {
+          "abbr": "MEM",
+          "name": "Memphis Grizzlies",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909980",
+      "date": "2026-11-15T00:00Z",
+      "name": "Denver Nuggets at New Orleans Pelicans",
+      "shortName": "DEN @ NO",
+      "venue": "Smoothie King Center",
+      "competitors": [
+        {
+          "abbr": "NO",
+          "name": "New Orleans Pelicans",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910001",
+      "date": "2026-11-17T02:00Z",
+      "name": "Phoenix Suns at Denver Nuggets",
+      "shortName": "PHX @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "PHX",
+          "name": "Phoenix Suns",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+        }
+      ]
+    },
+    {
+      "id": "401910015",
+      "date": "2026-11-19T02:30Z",
+      "name": "Boston Celtics at Denver Nuggets",
+      "shortName": "BOS @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "BOS",
+          "name": "Boston Celtics",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+        }
+      ]
+    },
+    {
+      "id": "401909312",
+      "date": "2026-11-21T03:00Z",
+      "name": "Houston Rockets at Denver Nuggets",
+      "shortName": "HOU @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "HOU",
+          "name": "Houston Rockets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+        }
+      ]
+    },
+    {
+      "id": "401910032",
+      "date": "2026-11-23T00:00Z",
+      "name": "Denver Nuggets at Chicago Bulls",
+      "shortName": "DEN @ CHI",
+      "venue": "United Center",
+      "competitors": [
+        {
+          "abbr": "CHI",
+          "name": "Chicago Bulls",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909316",
+      "date": "2026-11-25T03:00Z",
+      "name": "Dallas Mavericks at Denver Nuggets",
+      "shortName": "DAL @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "DAL",
+          "name": "Dallas Mavericks",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+        }
+      ]
+    },
+    {
+      "id": "401909334",
+      "date": "2026-11-28T02:30Z",
+      "name": "Denver Nuggets at Utah Jazz",
+      "shortName": "DEN @ UTAH",
+      "venue": "Delta Center",
+      "competitors": [
+        {
+          "abbr": "UTAH",
+          "name": "Utah Jazz",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910057",
+      "date": "2026-11-29T23:00Z",
+      "name": "Denver Nuggets at Toronto Raptors",
+      "shortName": "DEN @ TOR",
+      "venue": "Scotiabank Arena",
+      "competitors": [
+        {
+          "abbr": "TOR",
+          "name": "Toronto Raptors",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910062",
+      "date": "2026-12-01T00:00Z",
+      "name": "Denver Nuggets at Detroit Pistons",
+      "shortName": "DEN @ DET",
+      "venue": "Little Caesars Arena",
+      "competitors": [
+        {
+          "abbr": "DET",
+          "name": "Detroit Pistons",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910077",
+      "date": "2026-12-03T00:00Z",
+      "name": "Denver Nuggets at Philadelphia 76ers",
+      "shortName": "DEN @ PHI",
+      "venue": "Xfinity Mobile Arena",
+      "competitors": [
+        {
+          "abbr": "PHI",
+          "name": "Philadelphia 76ers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401937102",
+      "date": "2026-12-07T02:00Z",
+      "name": "Sacramento Kings at Denver Nuggets",
+      "shortName": "SAC @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "SAC",
+          "name": "Sacramento Kings",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+        }
+      ]
+    },
+    {
+      "id": "401937114",
+      "date": "2026-12-11T03:00Z",
+      "name": "Denver Nuggets at Golden State Warriors",
+      "shortName": "DEN @ GS",
+      "venue": "Chase Center",
+      "competitors": [
+        {
+          "abbr": "GS",
+          "name": "Golden State Warriors",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910096",
+      "date": "2026-12-13T02:30Z",
+      "name": "Denver Nuggets at Utah Jazz",
+      "shortName": "DEN @ UTAH",
+      "venue": "Delta Center",
+      "competitors": [
+        {
+          "abbr": "UTAH",
+          "name": "Utah Jazz",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910116",
+      "date": "2026-12-16T04:00Z",
+      "name": "Denver Nuggets at Portland Trail Blazers",
+      "shortName": "DEN @ POR",
+      "venue": "Moda Center",
+      "competitors": [
+        {
+          "abbr": "POR",
+          "name": "Portland Trail Blazers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910132",
+      "date": "2026-12-18T02:00Z",
+      "name": "Atlanta Hawks at Denver Nuggets",
+      "shortName": "ATL @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "ATL",
+          "name": "Atlanta Hawks",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+        }
+      ]
+    },
+    {
+      "id": "401910148",
+      "date": "2026-12-20T02:00Z",
+      "name": "Los Angeles Lakers at Denver Nuggets",
+      "shortName": "LAL @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "LAL",
+          "name": "Los Angeles Lakers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+        }
+      ]
+    },
+    {
+      "id": "401910168",
+      "date": "2026-12-22T03:30Z",
+      "name": "Denver Nuggets at LA Clippers",
+      "shortName": "DEN @ LAC",
+      "venue": "Intuit Dome",
+      "competitors": [
+        {
+          "abbr": "LAC",
+          "name": "LA Clippers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910184",
+      "date": "2026-12-24T03:00Z",
+      "name": "Denver Nuggets at Los Angeles Lakers",
+      "shortName": "DEN @ LAL",
+      "venue": "crypto.com Arena",
+      "competitors": [
+        {
+          "abbr": "LAL",
+          "name": "Los Angeles Lakers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401909101",
+      "date": "2026-12-26T03:30Z",
+      "name": "Denver Nuggets at Golden State Warriors",
+      "shortName": "DEN @ GS",
+      "venue": "Chase Center",
+      "competitors": [
+        {
+          "abbr": "GS",
+          "name": "Golden State Warriors",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910203",
+      "date": "2026-12-28T01:00Z",
+      "name": "Indiana Pacers at Denver Nuggets",
+      "shortName": "IND @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "IND",
+          "name": "Indiana Pacers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+        }
+      ]
+    },
+    {
+      "id": "401910210",
+      "date": "2026-12-29T03:30Z",
+      "name": "Minnesota Timberwolves at Denver Nuggets",
+      "shortName": "MIN @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "MIN",
+          "name": "Minnesota Timberwolves",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+        }
+      ]
+    },
+    {
+      "id": "401910230",
+      "date": "2026-12-31T21:00Z",
+      "name": "Denver Nuggets at Minnesota Timberwolves",
+      "shortName": "DEN @ MIN",
+      "venue": "Target Center",
+      "competitors": [
+        {
+          "abbr": "MIN",
+          "name": "Minnesota Timberwolves",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910242",
+      "date": "2027-01-02T22:00Z",
+      "name": "New York Knicks at Denver Nuggets",
+      "shortName": "NY @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+        }
+      ]
+    },
+    {
+      "id": "401910251",
+      "date": "2027-01-03T22:00Z",
+      "name": "Detroit Pistons at Denver Nuggets",
+      "shortName": "DET @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "DET",
+          "name": "Detroit Pistons",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+        }
+      ]
+    },
+    {
+      "id": "401910272",
+      "date": "2027-01-06T03:00Z",
+      "name": "Phoenix Suns at Denver Nuggets",
+      "shortName": "PHX @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "PHX",
+          "name": "Phoenix Suns",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+        }
+      ]
+    },
+    {
+      "id": "401910280",
+      "date": "2027-01-08T00:00Z",
+      "name": "Denver Nuggets at Charlotte Hornets",
+      "shortName": "DEN @ CHA",
+      "venue": "Spectrum Center",
+      "competitors": [
+        {
+          "abbr": "CHA",
+          "name": "Charlotte Hornets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910299",
+      "date": "2027-01-09T22:00Z",
+      "name": "Denver Nuggets at Cleveland Cavaliers",
+      "shortName": "DEN @ CLE",
+      "venue": "Rocket Arena",
+      "competitors": [
+        {
+          "abbr": "CLE",
+          "name": "Cleveland Cavaliers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910316",
+      "date": "2027-01-12T00:00Z",
+      "name": "Denver Nuggets at New York Knicks",
+      "shortName": "DEN @ NY",
+      "venue": "Madison Square Garden",
+      "competitors": [
+        {
+          "abbr": "NY",
+          "name": "New York Knicks",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910323",
+      "date": "2027-01-13T01:00Z",
+      "name": "Denver Nuggets at Milwaukee Bucks",
+      "shortName": "DEN @ MIL",
+      "venue": "Fiserv Forum",
+      "competitors": [
+        {
+          "abbr": "MIL",
+          "name": "Milwaukee Bucks",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910339",
+      "date": "2027-01-15T02:00Z",
+      "name": "Memphis Grizzlies at Denver Nuggets",
+      "shortName": "MEM @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "MEM",
+          "name": "Memphis Grizzlies",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+        }
+      ]
+    },
+    {
+      "id": "401910356",
+      "date": "2027-01-17T02:00Z",
+      "name": "Charlotte Hornets at Denver Nuggets",
+      "shortName": "CHA @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "CHA",
+          "name": "Charlotte Hornets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+        }
+      ]
+    },
+    {
+      "id": "401910363",
+      "date": "2027-01-18T01:00Z",
+      "name": "Orlando Magic at Denver Nuggets",
+      "shortName": "ORL @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "ORL",
+          "name": "Orlando Magic",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+        }
+      ]
+    },
+    {
+      "id": "401910373",
+      "date": "2027-01-20T03:00Z",
+      "name": "Utah Jazz at Denver Nuggets",
+      "shortName": "UTAH @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "UTAH",
+          "name": "Utah Jazz",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+        }
+      ]
+    },
+    {
+      "id": "401910387",
+      "date": "2027-01-22T02:00Z",
+      "name": "Washington Wizards at Denver Nuggets",
+      "shortName": "WSH @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "WSH",
+          "name": "Washington Wizards",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+        }
+      ]
+    },
+    {
+      "id": "401910405",
+      "date": "2027-01-24T02:00Z",
+      "name": "Milwaukee Bucks at Denver Nuggets",
+      "shortName": "MIL @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "MIL",
+          "name": "Milwaukee Bucks",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+        }
+      ]
+    },
+    {
+      "id": "401910420",
+      "date": "2027-01-26T02:30Z",
+      "name": "Sacramento Kings at Denver Nuggets",
+      "shortName": "SAC @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "SAC",
+          "name": "Sacramento Kings",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+        }
+      ]
+    },
+    {
+      "id": "401910435",
+      "date": "2027-01-28T02:30Z",
+      "name": "Denver Nuggets at Minnesota Timberwolves",
+      "shortName": "DEN @ MIN",
+      "venue": "Target Center",
+      "competitors": [
+        {
+          "abbr": "MIN",
+          "name": "Minnesota Timberwolves",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910452",
+      "date": "2027-01-30T20:00Z",
+      "name": "Denver Nuggets at Oklahoma City Thunder",
+      "shortName": "DEN @ OKC",
+      "venue": "Paycom Center",
+      "competitors": [
+        {
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910465",
+      "date": "2027-02-01T01:00Z",
+      "name": "Portland Trail Blazers at Denver Nuggets",
+      "shortName": "POR @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "POR",
+          "name": "Portland Trail Blazers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+        }
+      ]
+    },
+    {
+      "id": "401910479",
+      "date": "2027-02-03T02:00Z",
+      "name": "Oklahoma City Thunder at Denver Nuggets",
+      "shortName": "OKC @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+        }
+      ]
+    },
+    {
+      "id": "401910495",
+      "date": "2027-02-05T03:00Z",
+      "name": "Dallas Mavericks at Denver Nuggets",
+      "shortName": "DAL @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "DAL",
+          "name": "Dallas Mavericks",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+        }
+      ]
+    },
+    {
+      "id": "401910501",
+      "date": "2027-02-06T02:00Z",
+      "name": "LA Clippers at Denver Nuggets",
+      "shortName": "LAC @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "LAC",
+          "name": "LA Clippers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+        }
+      ]
+    },
+    {
+      "id": "401910513",
+      "date": "2027-02-07T20:00Z",
+      "name": "Denver Nuggets at Atlanta Hawks",
+      "shortName": "DEN @ ATL",
+      "venue": "State Farm Arena",
+      "competitors": [
+        {
+          "abbr": "ATL",
+          "name": "Atlanta Hawks",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910529",
+      "date": "2027-02-10T00:30Z",
+      "name": "Denver Nuggets at Boston Celtics",
+      "shortName": "DEN @ BOS",
+      "venue": "TD Garden",
+      "competitors": [
+        {
+          "abbr": "BOS",
+          "name": "Boston Celtics",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910550",
+      "date": "2027-02-12T02:00Z",
+      "name": "Chicago Bulls at Denver Nuggets",
+      "shortName": "CHI @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "CHI",
+          "name": "Chicago Bulls",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+        }
+      ]
+    },
+    {
+      "id": "401910559",
+      "date": "2027-02-13T03:30Z",
+      "name": "Denver Nuggets at Los Angeles Lakers",
+      "shortName": "DEN @ LAL",
+      "venue": "crypto.com Arena",
+      "competitors": [
+        {
+          "abbr": "LAL",
+          "name": "Los Angeles Lakers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910571",
+      "date": "2027-02-14T19:00Z",
+      "name": "Denver Nuggets at Houston Rockets",
+      "shortName": "DEN @ HOU",
+      "venue": "Toyota Center (Houston)",
+      "competitors": [
+        {
+          "abbr": "HOU",
+          "name": "Houston Rockets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910591",
+      "date": "2027-02-18T02:00Z",
+      "name": "Utah Jazz at Denver Nuggets",
+      "shortName": "UTAH @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "UTAH",
+          "name": "Utah Jazz",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+        }
+      ]
+    },
+    {
+      "id": "401910615",
+      "date": "2027-02-27T03:00Z",
+      "name": "Los Angeles Lakers at Denver Nuggets",
+      "shortName": "LAL @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "LAL",
+          "name": "Los Angeles Lakers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+        }
+      ]
+    },
+    {
+      "id": "401910623",
+      "date": "2027-02-28T18:00Z",
+      "name": "Denver Nuggets at San Antonio Spurs",
+      "shortName": "DEN @ SA",
+      "venue": "Moody Center",
+      "competitors": [
+        {
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910636",
+      "date": "2027-03-02T02:00Z",
+      "name": "Brooklyn Nets at Denver Nuggets",
+      "shortName": "BKN @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "BKN",
+          "name": "Brooklyn Nets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+        }
+      ]
+    },
+    {
+      "id": "401910653",
+      "date": "2027-03-04T03:00Z",
+      "name": "San Antonio Spurs at Denver Nuggets",
+      "shortName": "SA @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+        }
+      ]
+    },
+    {
+      "id": "401910676",
+      "date": "2027-03-07T20:30Z",
+      "name": "Minnesota Timberwolves at Denver Nuggets",
+      "shortName": "MIN @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "MIN",
+          "name": "Minnesota Timberwolves",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+        }
+      ]
+    },
+    {
+      "id": "401910687",
+      "date": "2027-03-09T03:00Z",
+      "name": "Denver Nuggets at Sacramento Kings",
+      "shortName": "DEN @ SAC",
+      "venue": "Golden 1 Center",
+      "competitors": [
+        {
+          "abbr": "SAC",
+          "name": "Sacramento Kings",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910701",
+      "date": "2027-03-11T03:00Z",
+      "name": "Denver Nuggets at Portland Trail Blazers",
+      "shortName": "DEN @ POR",
+      "venue": "Moda Center",
+      "competitors": [
+        {
+          "abbr": "POR",
+          "name": "Portland Trail Blazers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910717",
+      "date": "2027-03-13T03:00Z",
+      "name": "Golden State Warriors at Denver Nuggets",
+      "shortName": "GS @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "GS",
+          "name": "Golden State Warriors",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+        }
+      ]
+    },
+    {
+      "id": "401910731",
+      "date": "2027-03-14T23:30Z",
+      "name": "Miami Heat at Denver Nuggets",
+      "shortName": "MIA @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "MIA",
+          "name": "Miami Heat",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+        }
+      ]
+    },
+    {
+      "id": "401910748",
+      "date": "2027-03-17T03:00Z",
+      "name": "Denver Nuggets at LA Clippers",
+      "shortName": "DEN @ LAC",
+      "venue": "Intuit Dome",
+      "competitors": [
+        {
+          "abbr": "LAC",
+          "name": "LA Clippers",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910763",
+      "date": "2027-03-19T01:00Z",
+      "name": "Cleveland Cavaliers at Denver Nuggets",
+      "shortName": "CLE @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "CLE",
+          "name": "Cleveland Cavaliers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+        }
+      ]
+    },
+    {
+      "id": "401910773",
+      "date": "2027-03-20T23:00Z",
+      "name": "Denver Nuggets at Orlando Magic",
+      "shortName": "DEN @ ORL",
+      "venue": "Kia Center",
+      "competitors": [
+        {
+          "abbr": "ORL",
+          "name": "Orlando Magic",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910783",
+      "date": "2027-03-21T22:00Z",
+      "name": "Denver Nuggets at Miami Heat",
+      "shortName": "DEN @ MIA",
+      "venue": "Kaseya Center",
+      "competitors": [
+        {
+          "abbr": "MIA",
+          "name": "Miami Heat",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910802",
+      "date": "2027-03-24T23:00Z",
+      "name": "Denver Nuggets at Washington Wizards",
+      "shortName": "DEN @ WSH",
+      "venue": "Capital One Arena",
+      "competitors": [
+        {
+          "abbr": "WSH",
+          "name": "Washington Wizards",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910814",
+      "date": "2027-03-25T23:30Z",
+      "name": "Denver Nuggets at Brooklyn Nets",
+      "shortName": "DEN @ BKN",
+      "venue": "Barclays Center",
+      "competitors": [
+        {
+          "abbr": "BKN",
+          "name": "Brooklyn Nets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910839",
+      "date": "2027-03-29T02:00Z",
+      "name": "Philadelphia 76ers at Denver Nuggets",
+      "shortName": "PHI @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "PHI",
+          "name": "Philadelphia 76ers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+        }
+      ]
+    },
+    {
+      "id": "401910847",
+      "date": "2027-03-30T02:00Z",
+      "name": "Denver Nuggets at Sacramento Kings",
+      "shortName": "DEN @ SAC",
+      "venue": "Golden 1 Center",
+      "competitors": [
+        {
+          "abbr": "SAC",
+          "name": "Sacramento Kings",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910862",
+      "date": "2027-04-01T01:30Z",
+      "name": "Denver Nuggets at Dallas Mavericks",
+      "shortName": "DEN @ DAL",
+      "venue": "American Airlines Center",
+      "competitors": [
+        {
+          "abbr": "DAL",
+          "name": "Dallas Mavericks",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910877",
+      "date": "2027-04-03T02:00Z",
+      "name": "Denver Nuggets at Phoenix Suns",
+      "shortName": "DEN @ PHX",
+      "venue": "Mortgage Matchup Center",
+      "competitors": [
+        {
+          "abbr": "PHX",
+          "name": "Phoenix Suns",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910890",
+      "date": "2027-04-04T21:00Z",
+      "name": "Memphis Grizzlies at Denver Nuggets",
+      "shortName": "MEM @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "MEM",
+          "name": "Memphis Grizzlies",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+        }
+      ]
+    },
+    {
+      "id": "401910904",
+      "date": "2027-04-07T01:00Z",
+      "name": "New Orleans Pelicans at Denver Nuggets",
+      "shortName": "NO @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "NO",
+          "name": "New Orleans Pelicans",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+        }
+      ]
+    },
+    {
+      "id": "401910920",
+      "date": "2027-04-09T01:00Z",
+      "name": "LA Clippers at Denver Nuggets",
+      "shortName": "LAC @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "LAC",
+          "name": "LA Clippers",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+        }
+      ]
+    },
+    {
+      "id": "401910932",
+      "date": "2027-04-10T01:30Z",
+      "name": "Denver Nuggets at San Antonio Spurs",
+      "shortName": "DEN @ SA",
+      "venue": "Frost Bank Center",
+      "competitors": [
+        {
+          "abbr": "SA",
+          "name": "San Antonio Spurs",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+        },
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+      ]
+    },
+    {
+      "id": "401910948",
+      "date": "2027-04-12T00:30Z",
+      "name": "Oklahoma City Thunder at Denver Nuggets",
+      "shortName": "OKC @ DEN",
+      "venue": "Ball Arena",
+      "competitors": [
+        {
+          "abbr": "DEN",
+          "name": "Denver Nuggets",
+          "homeAway": "home",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        },
+        {
+          "abbr": "OKC",
+          "name": "Oklahoma City Thunder",
+          "homeAway": "away",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+        }
+      ]
+    }
+  ]
+}
