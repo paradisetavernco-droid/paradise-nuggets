@@ -135,7 +135,72 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:
  section{padding:52px 0}
  header.site .hphone{display:none}
 }
+ footer.site {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 20px 10px;
+  background: #0e2240;
+  border-top: 2px solid rgba(254, 197, 36, 0.35);
+  color: #9fb0cc;
+  font-size: 0.9rem;
+}
+
+.ticker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.98rem;
+}
+
+.ticker-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ticker-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ticker-bar strong {
+  color: #fec524;
+}
+
+.ticker-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+footer.site .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.feed-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2ecc71;
+  flex-shrink: 0;
+}
+
+.feed-dot.stale {
+  background: #f39c12;
+}
 </style>
+ 
 </head>
 <body>
 
