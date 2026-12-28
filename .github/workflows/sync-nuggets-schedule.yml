@@ -1,0 +1,53 @@
+name: Sync Nuggets Schedule
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: nuggets-schedule
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Nuggets schedule
+        run: |
+          curl --retry 3 --max-time 45 -fsSL "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/7/schedule" -o schedule_raw.json
+          python3 - <<'PY'
+          import json
+          from datetime import datetime
+          with open("schedule_raw.json") as f:
+              raw = json.load(f)
+          if raw["team"]["abbreviation"] != "DEN" or not raw["events"]:
+              raise ValueError("Unexpected or empty schedule")
+          events = []
+          for ev in raw["events"]:
+              comp = ev["competitions"][0]
+              teams = []
+              for c in comp["competitors"]:
+                  t = c["team"]
+                  teams.append(dict(abbr=t["abbreviation"], name=t["displayName"],
+                      homeAway=c["homeAway"], logo=t.get("logo") or
+                      (t.get("logos") or [{}])[0].get("href", "")))
+              if len(teams) != 2 or "DEN" not in [t["abbr"] for t in teams]:
+                  raise ValueError("Unexpected matchup")
+              datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+              events.append(dict(id=ev["id"], date=ev["date"], name=ev["name"],
+                  shortName=ev["shortName"], venue=(comp.get("venue") or {}).get("fullName", ""),
+                  competitors=teams))
+          with open("jumbotron/schedule.json", "w") as f:
+              json.dump(dict(team="DEN", events=sorted(events,key=lambda e:e["date"])), f, indent=2)
+              f.write("\n")
+          PY
+          rm -f schedule_raw.json
+      - name: Commit changed schedule
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jumbotron/schedule.json
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: sync Nuggets schedule"
+          git pull --rebase
+          git push
