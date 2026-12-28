@@ -12,7 +12,7 @@ header,footer,.tag{font-size:1.15vw;text-transform:uppercase;letter-spacing:.13e
 header{border-bottom:2px solid #ffffff33;padding-bottom:1.5vh}
 header img{height:8vh;background:white;border-radius:6px;padding:.4vh;margin-right:1.4vw}
 button{background:transparent;color:inherit;border:1px solid #8fa5bb;border-radius:5px;padding:.6em 1em;font:inherit;cursor:pointer}
-:fullscreen button{display:none}
+:fullscreen header button{display:none}
 .gold,.tag,strong{color:#ffca42}
 #board{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:2vh}
 .match,.teams,.stats{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
@@ -56,7 +56,40 @@ footer{border-top:3px solid #ffca42;padding-top:1.5vh}
 .mvp-big{font-size:4vw}
 .welcome .mvp-lines{font-size:2.25vw;line-height:1.65;color:#f5f7fb}
 .welcome span{color:#fec524}
+[hidden],body.kiosk .dev-controls{display:none!important}
+.main{display:none;flex:1;position:relative;min-width:0}
+.main.active{display:grid}
+.live-grid{display:grid;grid-template-columns:1fr .85fr 1fr;gap:16px;width:100%;align-items:center}
+.live-grid .card{padding:1vw;min-width:0;min-height:44vh}
+.live-grid .row{font-size:1.18vw;padding:.65vh .15vw}
+.live-grid .row.tag{font-size:.92vw;letter-spacing:.04em}
+.live-grid .row span:not(:first-child){width:3.4vw}
+.live-grid .row b{width:2.2vw}
+.live-grid .card-title{font-size:1.4vw;letter-spacing:0}
+.center-score,.report,.combo{text-align:center;justify-content:center;gap:2.2vh}
+.center-score .countdown-digits{font-size:4.5vw;white-space:nowrap}
+#liveLastPlay{font-size:1.38vw;line-height:1.4;color:#cedef2}
+.report .countdown-digits{font-size:6vw}
+.report .mvp-lines{font-size:2vw;line-height:1.65}
+.combo{height:100%;gap:3vh;background:radial-gradient(ellipse at top,#214b78,#081933)}
+.combo .mvp-big strong{font-size:6.3vw;vertical-align:middle}
+.choices{display:grid;grid-template-columns:1fr 1fr;font-size:1.85vw;line-height:1.6;padding:2vh 0;border-block:1px solid #ffffff33}
+.choices>div+div{border-left:1px solid #ffffff33}
+#view-half .combo{position:absolute;inset:0}
+.pt-event-overlay{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;transform:scale(.92);transition:opacity .25s ease,transform .25s ease}
+.pt-event-overlay.show{opacity:1;transform:scale(1)}
+.pt-event-banner{padding:3vh 4vw;max-width:86vw;border-radius:18px;text-align:center;background:linear-gradient(135deg,rgba(14,34,64,.96),rgba(6,9,17,.98));border:3px solid #fec524;color:#f5f7fb;box-shadow:0 20px 60px #000b,0 0 36px #fec52470}
+.pt-event-tag{font-size:1.6vw;font-weight:900;letter-spacing:.2em}
+.pt-event-main{font-size:4vw;font-weight:900;margin-top:6px}
+.pt-event-sub{font-size:1.7vw;color:#9fb0cc;margin-top:4px}
+.dev-controls{position:fixed;top:8px;right:12px;display:flex;flex-wrap:wrap;gap:4px;opacity:.35;transition:opacity .2s;z-index:9999}
+.dev-controls:hover,.dev-controls:focus-within{opacity:1}
+.dev-controls button{background:#132c52;color:#fff;border:1px solid #fec524;border-radius:6px;padding:4px .45vw;font-size:min(1.1vw,14px);cursor:pointer}
+.dev-controls button[aria-pressed=true]{color:#061326;background:#fec524}
+body:not(.kiosk) header>button{align-self:flex-end;padding:.25em .7em;font-size:1vw}
+body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:1vw}
 </style>
+<body>
 <main>
 <header><div class="side"><img src="assets/venue-logo.png" alt="Paradise Tavern">Nuggets &nbsp; <span class="gold">Game Center</span></div><button onclick="document.documentElement.requestFullscreen()">Full screen</button></header>
 <!-- 1. PRE-GAME CONTINUOUS FEED -->
@@ -91,11 +124,55 @@ footer{border-top:3px solid #ffca42;padding-top:1.5vh}
     </div>
    </div>
   </div>
+  <div class="pre-slide" id="preSlide3"></div>
  </div>
 </section>
+<section class="main" id="view-live">
+ <div class="live-grid">
+  <div class="card"><div class="card-title"><span id="liveAwayName">Away</span><span id="liveAwayScore"></span></div><div id="liveAwayLineup" class="mvp-lines"></div></div>
+  <div class="card center-score"><div class="phase-label" id="liveClock"></div><div class="countdown-digits" id="liveScoreboard"></div><div id="liveLastPlay" class="mvp-lines"></div></div>
+  <div class="card"><div class="card-title"><span id="liveHomeName">Home</span><span id="liveHomeScore"></span></div><div id="liveHomeLineup" class="mvp-lines"></div></div>
+ </div>
+</section>
+<section class="main" id="view-half">
+ <div class="card report"><div class="phase-label">HALFTIME REPORT</div><div class="countdown-digits" id="halfScoreboard"></div><div id="halfLeaders" class="mvp-lines"></div></div>
+</section>
+<section class="main" id="view-final">
+ <div class="card report"><div class="phase-label">FINAL</div><div class="countdown-digits" id="finalScoreboard"></div><div id="finalMvp" class="mvp-lines"></div></div>
+</section>
+<div class="stats" id="teamStats" hidden></div>
 <div id="board" class="center">Loading Denver schedule…</div>
 <footer><span id="next"></span><span id="feed">ESPN • Mountain Time</span></footer>
 </main>
+<div id="ptEventOverlay" class="pt-event-overlay" role="status">
+ <div id="ptEventBanner" class="pt-event-banner">
+  <div id="ptEventTag" class="pt-event-tag"></div>
+  <div id="ptEventMain" class="pt-event-main"></div>
+  <div id="ptEventSub" class="pt-event-sub"></div>
+ </div>
+</div>
+<nav class="dev-controls" aria-label="Operator previews">
+ <button onclick="setPhase('auto')">AUTO</button>
+ <button onclick="setPhase('pre')">PRE</button>
+ <button onclick="setPhase('live')">LIVE</button>
+ <button onclick="setPhase('half')">HALF</button>
+ <button onclick="setPhase('final')">FINAL</button>
+ <button onclick="triggerEvent('THREE_POINTER','DEN','#15 N. Jokic','Splash from deep — +3')">3PT</button>
+ <button onclick="triggerEvent('DUNK','DEN','#50 A. Gordon','Rim-rattling throwdown!')">DUNK</button>
+ <button onclick="triggerEvent('LEAD_CHANGE','DEN','NUGGETS TAKE LEAD','Momentum Shift')">LEAD</button>
+ <button onclick="triggerEvent('FOUL_OUT','MIN','Foul Trouble','5th Personal Foul')">FOUL</button>
+</nav>
+<template id="combo">
+ <div class="card combo">
+  <div class="phase-label">DENVER NUGGETS &nbsp; • &nbsp; GAME NIGHT</div>
+  <div class="mvp-big"><strong>$9</strong> GAME-TIME COMBO</div>
+  <div class="choices">
+   <div><strong>PICK ONE DRINK</strong><br>Coors Light · Miller Lite · Bud Light<br>Michelob Ultra · Mango Lassi · Fountain Soda</div>
+   <div><strong>PICK ONE APPETIZER</strong><br>Mozzarella Sticks (4) · Onion Rings<br>Onion Pakora · Hummus &amp; Naan</div>
+  </div>
+  <div>7 PM through the final buzzer &nbsp; • &nbsp; Dine-in only &nbsp; • &nbsp; Beer 21+ &nbsp; • &nbsp; Plus tax</div>
+ </div>
+</template>
 <script>
 const LOCAL_BUMPER_MP4 = "../paradise-logo.mp4";
 const board=document.querySelector('#board'),feed=document.querySelector('#feed'),next=document.querySelector('#next')
@@ -119,21 +196,121 @@ function players(box,t){
  (list.slice(start,start+6).map(p=>'<div class="row"><span><b>'+esc(p.athlete.jersey||'')+'</b>'+esc(p.athlete.shortName||p.athlete.displayName)+'</span>'+
  ['points','rebounds','assists','fouls'].map(k=>'<span>'+esc(value(p,k))+'</span>').join('')+'</div>').join('')||'<p>Awaiting player stats</p>')+'</section>'
 }
+const byId=id=>document.getElementById(id)
+const kiosk=new URLSearchParams(location.search).get('kiosk')==='1'
+document.body.classList.toggle('kiosk',kiosk)
+for(const target of ['preSlide3','view-half'])byId(target).append(byId('combo').content.cloneNode(true))
+const halfCombo=document.querySelector('#view-half .combo')
+halfCombo.hidden=true
+let manual='auto',shown='',snapshot,halfTimer,overlayTimer,previous
+function triggerEvent(type,team,main,sub){
+ const [label,color]=({
+  THREE_POINTER:['3-POINTER SPLASH','#fec524'],DUNK:['HEAVY THROWDOWN','#ff6b35'],
+  LEAD_CHANGE:['LEAD CHANGE','#2ecc71'],FOUL_OUT:['FOUL TROUBLE ALERT','#d9383a']
+ })[type]||[type,'#fec524']
+ byId('ptEventBanner').style.borderColor=color
+ const tag=byId('ptEventTag')
+ tag.textContent=team+' • '+label
+ tag.style.color=color
+ byId('ptEventMain').textContent=main
+ byId('ptEventSub').textContent=sub
+ const overlay=byId('ptEventOverlay')
+ overlay.classList.add('show')
+ clearTimeout(overlayTimer)
+ overlayTimer=setTimeout(()=>overlay.classList.remove('show'),2400)
+}
+function setPhase(mode){
+ if(!['auto','pre','live','half','final'].includes(mode))return
+ manual=mode
+ document.body.classList.toggle('preview',mode!=='auto')
+ document.querySelectorAll('.dev-controls button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===mode)))
+ if(snapshot)render(...snapshot)
+}
+function switchView(mode){
+ if(shown===mode)return
+ clearTimeout(overlayTimer)
+ byId('ptEventOverlay').classList.remove('show')
+ clearTimeout(halfTimer)
+ halfCombo.hidden=true
+ if(mode!=='pre')hidePre()
+ shown=mode
+ document.querySelectorAll('[id^="view-"]').forEach(el=>el.classList.toggle('active',el.id==='view-'+mode))
+ board.hidden=!!mode
+ byId('teamStats').hidden=!mode||mode==='pre'
+ if(mode==='half'){
+  function rotateHalf(){
+   halfCombo.hidden=!halfCombo.hidden
+   halfTimer=setTimeout(rotateHalf,halfCombo.hidden?36000:12000)
+  }
+  halfTimer=setTimeout(rotateHalf,36000)
+ }
+}
+function gamePhase(s){
+ if(s?.type.completed||s?.type.state==='post')return 'final'
+ if(/half[ -]?time/i.test([s?.type.name,s?.type.description,s?.type.shortDetail].join(' ')))return 'half'
+ return s?.type.state==='in'?'live':'pre'
+}
+function roster(box,t){
+ const d=box.players?.find(p=>p.team.abbreviation===t.abbr)?.statistics?.[0]
+ return (d?.athletes||[]).filter(p=>!p.didNotPlay&&p.stats?.length).map(p=>{
+  const stat=k=>Number(p.stats[d.keys.indexOf(k)])||0
+  return {name:p.athlete.displayName||p.athlete.shortName,abbr:t.abbr,pts:stat('points'),reb:stat('rebounds'),ast:stat('assists'),pf:stat('fouls'),id:p.athlete.id}
+ })
+}
+function spotlight(p){
+ return p?'<strong>'+esc(p.abbr)+' · '+esc(p.name)+'</strong> &nbsp; '+p.pts+' PTS · '+p.reb+' REB · '+p.ast+' AST':'Awaiting box score'
+}
+function checkPlay(e,g){
+ const c=g.header.competitions[0],play=g.plays?.at(-1)
+ const scores=['away','home'].map(side=>Number(c.competitors.find(t=>t.homeAway===side)?.score))
+ const lead=Math.sign(scores[0]-scores[1]),prior=previous?.id===e.id?previous:null
+ const live=gamePhase(c.status)==='live'
+ const rows=e.competitors.flatMap(t=>roster(g.boxscore||{},t))
+ previous={id:e.id,play:play?.id,lead:lead||prior?.lead,rows,live,at:Date.now()}
+ if(!live||!prior?.live||manual!=='auto'||Date.now()-prior.at>35000)return
+ const foul=rows.find(p=>p.pf>=5&&prior.rows.some(q=>q.id===p.id&&q.pf<p.pf))
+ if(foul)return triggerEvent('FOUL_OUT',foul.abbr,foul.name,foul.pf+'th personal foul')
+ if(lead&&prior.lead&&lead!==prior.lead){
+  const t=e.competitors.find(x=>x.homeAway===(lead>0?'away':'home'))
+  return triggerEvent('LEAD_CHANGE',t.abbr,t.name.toUpperCase()+' TAKE THE LEAD',scores.join(' – '))
+ }
+ if(!play?.id||!prior.play||play.id===prior.play||!play.scoringPlay)return
+ const t=c.competitors.find(x=>x.id===play.team?.id)?.team
+ const name=rows.find(p=>p.id===play.participants?.[0]?.athlete?.id)?.name||t?.displayName
+ if(!t||!name)return
+ if(Number(play.scoreValue)===3)triggerEvent('THREE_POINTER',t.abbreviation,name,'Splash from deep — +3')
+ else if(/dunk/i.test(play.text))triggerEvent('DUNK',t.abbreviation,name,'Rim-rattling throwdown!')
+}
 function render(e,g){
- const c=g?.header.competitions[0],s=c?.status,pre=!s||s.type.state==='pre',box=g?.boxscore||{}
- if(pre){renderPre(e,g);return}
- hidePre()
+ snapshot=[e,g]
+ const c=g?.header.competitions[0],s=c?.status,box=g?.boxscore||{}
+ const actual=gamePhase(s),mode=manual==='auto'?actual:manual
+ switchView(mode)
+ if(mode==='pre'){renderPre(e,g);return}
  const teams=['away','home'].map(side=>e.competitors.find(t=>t.homeAway===side))
- const side=t=>'<div class="side">'+(/^https:\/\/a\.espncdn\.com\//.test(t.logo)?'<img alt="" src="'+esc(t.logo)+'" onerror="this.style.visibility=\'hidden\'">':'')+
- '<span>'+esc(t.name)+'</span>'+(pre?'':'<div class="score">'+esc(c.competitors.find(x=>x.team.abbreviation===t.abbr)?.score)+'</div>')+'</div>'
- const state=pre?(s&&s.type.name!=='STATUS_SCHEDULED'?s.type.description:'Tipoff'):s.type.state==='post'?'Game complete':s.type.description
- const clock=pre?time(e.date):s.type.state==='post'?s.type.shortDetail:s.type.shortDetail||s.displayClock
- board.className=pre?'pregame':''
- board.innerHTML=(pre?'<div class="center"><div class="tag">'+esc(e.venue)+'</div><div class="hero">'+day(e.date)+'</div></div>':'')+
- '<div class="match">'+side(teams[0])+'<div class="center"><div class="tag">'+esc(state)+'</div><div class="big">'+esc(clock)+'</div>'+(pre?'MT':esc(day(e.date)))+'</div>'+side(teams[1])+'</div>'
+ const scores=teams.map(t=>c?.competitors.find(x=>x.team.abbreviation===t.abbr)?.score??'—')
+ const score=scores.join(' – '),full=teams[0].abbr+' '+score+' '+teams[1].abbr
  const stat=(t,key)=>esc(box.teams?.find(x=>x.team.abbreviation===t.abbr)?.statistics?.find(x=>x.name===key)?.displayValue)
- board.innerHTML+='<div class="teams">'+teams.map(t=>players(box,t)).join('')+'</div><div class="stats">'+
- Object.entries({assists:'ASSISTS',totalRebounds:'REBOUNDS',fieldGoalPct:'FG %',totalTurnovers:'TURNOVERS'}).map(([k,label])=>'<div>'+stat(teams[0],k)+'<small>'+label+'</small>'+stat(teams[1],k)+'</div>').join('')+'</div>'
+ byId('teamStats').innerHTML=Object.entries({assists:'ASSISTS',totalRebounds:'REBOUNDS',fieldGoalPct:'FG %',totalTurnovers:'TURNOVERS'}).map(([k,label])=>'<div>'+stat(teams[0],k)+'<small>'+label+'</small>'+stat(teams[1],k)+'</div>').join('')
+ if(mode==='live'){
+  teams.forEach((t,i)=>{
+   const key=i?'liveHome':'liveAway'
+   byId(key+'Name').textContent=t.name
+   byId(key+'Score').textContent=scores[i]
+   byId(key+'Lineup').innerHTML=players(box,t)
+  })
+  byId('liveScoreboard').textContent=score
+  byId('liveClock').textContent=actual==='live'?s.type.shortDetail||s.displayClock:'LIVE PREVIEW'
+  byId('liveLastPlay').textContent=g?.plays?.at(-1)?.text||'Waiting for play-by-play'
+ }else if(mode==='half'){
+  byId('halfScoreboard').textContent=full
+  byId('halfLeaders').innerHTML='SCORING LEADERS<br>'+teams.map(t=>spotlight(roster(box,t).sort((a,b)=>b.pts-a.pts)[0])).join('<br>')
+ }else{
+  byId('finalScoreboard').textContent=full
+  const total=p=>p.pts+p.reb+p.ast
+  const best=teams.flatMap(t=>roster(box,t)).sort((a,b)=>total(b)-total(a)||b.pts-a.pts)[0]
+  byId('finalMvp').innerHTML='PLAYER OF THE GAME · POINTS + REBOUNDS + ASSISTS<br>'+spotlight(best)
+ }
 }
 async function poll(){
  let delay=60000,stale=false
@@ -147,14 +324,14 @@ async function poll(){
   }catch(err){if(!games.length)throw err;stale=true}
  }
  const e=pin?games.find(x=>x.id===pin):games.find(x=>Date.parse(x.date)>now-6*3600000&&x.id!==finished)
- if(!e){hidePre();lastView=null;board.textContent=pin?'Game ID missing from schedule':'Waiting for the next Nuggets schedule';next.textContent='';feed.textContent='ESPN • Schedule';return}
+ if(!e){switchView("");snapshot=null;lastView=null;board.textContent=pin?'Game ID missing from schedule':'Waiting for the next Nuggets schedule';next.textContent='';feed.textContent='ESPN • Schedule';return}
  const upcoming=games[games.indexOf(e)+1]
  next.textContent=upcoming?'Up next   •   '+upcoming.shortName+'   /   '+day(upcoming.date)+'   /   '+time(upcoming.date)+' MT':'Denver Nuggets'
  if(current!==e.id){current=e.id;lastGood='';lastView=null;render(e)}
  const until=Date.parse(e.date)-now
  const g=await get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+encodeURIComponent(e.id))
  const s=g.header.competitions[0].status.type
- render(e,g);lastView=[e,g];failures=0;lastGood=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})
+ checkPlay(e,g);render(e,g);lastView=[e,g];failures=0;lastGood=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})
  feed.className=stale?'warn':'';feed.textContent=(stale?'Schedule delayed • ':'')+'ESPN • Checked '+lastGood+' MT'
  delay=s.state==='in'?10000:s.state==='post'?300000:until<600000?15000:until>3600000?300000:60000
  if(s.completed&&!pin&&until < -4*3600000)finished=e.id
@@ -164,7 +341,7 @@ async function poll(){
  delay=Math.min(60000,5000*2**Math.min(4,failures++))
  }finally{setTimeout(poll,delay)}
 }
-setInterval(()=>{if(lastView&&!pre.classList.contains("active"))render(...lastView)},12000)
+setInterval(()=>{if(lastView&&shown==="live")render(...lastView)},12000)
 const pre=document.getElementById('view-pre')
 const vid=document.getElementById('preBumperVideo')
 vid.src=LOCAL_BUMPER_MP4
@@ -177,6 +354,7 @@ function stopSlide(){
 }
 function hidePre(){
  if(!pre.classList.contains('active'))return
+ pre.dataset.running='no'
  pre.classList.remove('active')
  stopSlide()
 }
@@ -213,7 +391,8 @@ function countdown(){
 }
 function renderPre(e,g){
  const c=g?.header.competitions[0],status=c?.status?.type
- const restart=!pre.classList.contains('active')||pre.dataset.event!==e.id
+ const restart=pre.dataset.running!=="yes"||pre.dataset.event!==e.id
+ pre.dataset.running='yes'
  pre.dataset.event=e.id
  tip=Date.parse(e.date)
  phase=status&&status.name!=='STATUS_SCHEDULED'?status.description:''
@@ -236,6 +415,8 @@ function renderPre(e,g){
  if(restart)showPreSlide(0)
 }
 setInterval(countdown,1000)
+setPhase('auto')
 poll()
 </script>
+</body>
 </html>
