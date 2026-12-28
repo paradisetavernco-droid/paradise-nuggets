@@ -43,6 +43,7 @@ footer{border-top:3px solid #ffca42;padding-top:1.5vh}
 <footer><span id="next"></span><span id="feed">ESPN • Mountain Time</span></footer>
 </main>
 <script>
+const LOCAL_BUMPER_MP4 = "./paradise-logo.mp4";
 const board=document.querySelector('#board'),feed=document.querySelector('#feed'),next=document.querySelector('#next')
 const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fmt=(date,opts)=>new Date(date).toLocaleString('en-US',{...opts,timeZone:'America/Denver'})
