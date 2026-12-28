@@ -88,6 +88,29 @@ footer{border-top:3px solid #ffca42;padding-top:1.5vh}
 .dev-controls button[aria-pressed=true]{color:#061326;background:#fec524}
 body:not(.kiosk) header>button{align-self:flex-end;padding:.25em .7em;font-size:1vw}
 body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:1vw}
+/* Game-night photography */
+#preSlide0,#preSlide2{isolation:isolate;overflow:hidden;background:#071c35;padding:3.2vw;align-items:flex-start}
+#preSlide0::before,#preSlide2::before,#preSlide0::after,#preSlide2::after{content:"";position:absolute;inset:0;z-index:-2}
+#preSlide0::before,#preSlide2::before{background:var(--photo) var(--focus,center) / cover no-repeat;filter:saturate(1.35) contrast(1.06)}
+#preSlide0::after,#preSlide2::after{z-index:-1;background:linear-gradient(90deg,#03132bf7 0%,#041937df 30%,#06234c77 54%,transparent 78%),linear-gradient(0deg,#021129db,transparent 48%),linear-gradient(140deg,#0067bd44,transparent 62%,#fa640024)}
+#preSlide0{justify-content:space-between;padding-block:4.5vh 3.5vh}
+.countdown-box{text-align:left;margin:auto 0;text-shadow:0 3px 14px #05132399}
+#phaseLabel,.welcome .intro{font-size:1.55vw;font-weight:900;letter-spacing:.19em;color:#ffcf44;border-left:.42vw solid #ffb81c;padding-left:1vw}
+#countdownDigits{font-size:min(9.4vw,17vh);letter-spacing:-.045em;line-height:1.14}
+#tipInfo{color:white;font-size:1.9vw}
+.match-cards{width:100%;gap:1.3vw}
+.match-cards .card{background:linear-gradient(115deg,#061934f5,#0c2b4cde);padding:1.15vw 1.6vw;border:1px solid #c6e6ff52;border-top:3px solid #ffbe26}
+.match-cards .card+ .card{border-top-color:#67c9ff}
+.match-cards .card-title{margin-bottom:.7vh;padding-bottom:1vh}
+.match-cards img{height:6.3vw;width:6.3vw}
+#preSlide2::after{background:linear-gradient(90deg,#04132afc 0%,#05214ae8 33%,#06316580 53%,transparent 78%),linear-gradient(0deg,#071529c7,transparent 39%)}
+.welcome{background:none;border:none;text-align:left;padding:0;align-items:flex-start;gap:2.8vh;text-shadow:0 3px 14px #03122b}
+.welcome .mvp-big{font-size:min(7.3vw,13vh);line-height:.91;letter-spacing:-.045em;font-weight:1000;font-style:italic}
+.welcome .mvp-big span{display:block;color:#ffc834}
+.welcome .mvp-lines{font-size:min(1.95vw,3.6vh);line-height:1.55}
+.welcome .mvp-lines span{font-size:1.55vw}
+.welcome .intro{color:#ffc834}
+#preSlide2.screens::before{background-size:126% auto;background-position:58% 38%}
 </style>
 <body>
 <main>
@@ -117,9 +140,9 @@ body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:
   </div>
   <div class="pre-slide" id="preSlide2">
    <div class="card welcome">
-    <img src="../paradise-logo.png" alt="Paradise Tavern">
-    <div class="mvp-big">WELCOME TO GAME NIGHT</div>
-    <div class="mvp-lines">Happy Hour Daily 3–6 PM &bull; Cold Drafts &bull; Game Sound On<br>
+    <div class="intro">WELCOME TO</div>
+    <div class="mvp-big">GAME <span>NIGHT</span></div>
+    <div class="mvp-lines">Happy Hour Daily 3–6 PM<br>Cold Drafts &bull; Game Sound On<br>
      <span>9239 Park Meadows Dr, Lone Tree, CO 80124</span>
     </div>
    </div>
@@ -142,7 +165,7 @@ body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:
 </section>
 <div class="stats" id="teamStats" hidden></div>
 <div id="board" class="center">Loading Denver schedule…</div>
-<footer><span id="next"></span><span id="feed">ESPN • Mountain Time</span></footer>
+<footer><span id="next"></span><span id="feed">Mountain Time</span></footer>
 </main>
 <div id="ptEventOverlay" class="pt-event-overlay" role="status">
  <div id="ptEventBanner" class="pt-event-banner">
@@ -324,7 +347,7 @@ async function poll(){
   }catch(err){if(!games.length)throw err;stale=true}
  }
  const e=pin?games.find(x=>x.id===pin):games.find(x=>Date.parse(x.date)>now-6*3600000&&x.id!==finished)
- if(!e){switchView("");snapshot=null;lastView=null;board.textContent=pin?'Game ID missing from schedule':'Waiting for the next Nuggets schedule';next.textContent='';feed.textContent='ESPN • Schedule';return}
+ if(!e){switchView("");snapshot=null;lastView=null;board.textContent=pin?'Game ID missing from schedule':'Waiting for the next Nuggets schedule';next.textContent='';feed.textContent='Schedule';return}
  const upcoming=games[games.indexOf(e)+1]
  next.textContent=upcoming?'Up next   •   '+upcoming.shortName+'   /   '+day(upcoming.date)+'   /   '+time(upcoming.date)+' MT':'Denver Nuggets'
  if(current!==e.id){current=e.id;lastGood='';lastView=null;render(e)}
@@ -332,7 +355,7 @@ async function poll(){
  const g=await get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+encodeURIComponent(e.id))
  const s=g.header.competitions[0].status.type
  checkPlay(e,g);render(e,g);lastView=[e,g];failures=0;lastGood=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})
- feed.className=stale?'warn':'';feed.textContent=(stale?'Schedule delayed • ':'')+'ESPN • Checked '+lastGood+' MT'
+ feed.className=stale?'warn':'';feed.textContent=(stale?'Schedule delayed • ':'')+'Updated '+lastGood+' MT'
  delay=s.state==='in'?10000:s.state==='post'?300000:until<600000?15000:until>3600000?300000:60000
  if(s.completed&&!pin&&until < -4*3600000)finished=e.id
  }catch(err){
@@ -358,11 +381,36 @@ function hidePre(){
  pre.classList.remove('active')
  stopSlide()
 }
+// Use every photo once per round. Avoid repeats across adjacent cards.
+const backgrounds=[
+ ['assets/game-night-1.jpg','center 31%'],
+ ['assets/game-night-3.jpg','center 40%'],
+ ['assets/game-night-6.jpg','center 50%']
+]
+const photoCache=backgrounds.map(([src])=>{const img=new Image();img.src=src;return img})
+let remaining=[],lastPhoto=-1
+function shufflePhoto(index){
+ if(index!==0&&index!==2)return
+ const ready=backgrounds.map((_,i)=>i).filter(i=>!photoCache[i].complete||photoCache[i].naturalWidth)
+ if(!ready.length)return
+ remaining=remaining.filter(i=>ready.includes(i))
+ if(!remaining.length)remaining=ready.slice()
+ const pool=remaining.filter(i=>i!==lastPhoto)
+ const pick=pool.length?pool[Math.floor(Math.random()*pool.length)]:remaining[0]
+ remaining.splice(remaining.indexOf(pick),1)
+ lastPhoto=pick
+ const slide=byId('preSlide'+index)
+ slide.classList.toggle("screens",pick===0)
+ const [url,focus]=backgrounds[pick]
+ slide.style.setProperty('--photo','url("'+url+'")')
+ slide.style.setProperty('--focus',focus)
+}
 function showPreSlide(idx){
  stopSlide()
  if(!pre.classList.contains('active'))return
  const slides=pre.querySelectorAll('.pre-slide')
  preSlideIdx=idx%slides.length
+ shufflePhoto(preSlideIdx)
  slides.forEach((s,i)=>{
   s.classList.toggle('active',i===preSlideIdx)
   s.setAttribute('aria-hidden',String(i!==preSlideIdx))
@@ -396,7 +444,7 @@ function renderPre(e,g){
  pre.dataset.event=e.id
  tip=Date.parse(e.date)
  phase=status&&status.name!=='STATUS_SCHEDULED'?status.description:''
- document.getElementById('tipInfo').textContent=[day(e.date),time(e.date)+' MT',e.venue].filter(Boolean).join('   •   ')
+ document.getElementById('tipInfo').textContent=[day(e.date),time(e.date)+' MT'].filter(Boolean).join('   •   ')
  for(const t of e.competitors){
   const home=t.homeAway==='home'
   const team=c?.competitors.find(x=>x.team.abbreviation===t.abbr)
