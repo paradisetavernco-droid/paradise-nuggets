@@ -289,10 +289,61 @@ header .side img{margin:0;object-fit:contain}
  @keyframes take{0%{transform:translate(87px,-40px) rotate(110deg)}80%,100%{transform:translate(-100px,26px) rotate(-90deg);opacity:0}}
  @keyframes rim{0%{transform:translate(-64px,-130px) rotate(-90deg);opacity:0}36%{transform:translate(53px,-49px)}65%{transform:translate(72px,-73px) rotate(90deg)}100%{transform:translate(88px,50px) rotate(200deg);opacity:0}}
 }
+header .sound-controls{display:flex;align-items:center;gap:.6vw;align-self:flex-end}
+header .sound-controls button{font-size:clamp(10px,1vw,16px);padding:.3em .7em}
+#courtSwitch{color:#fec524;border-color:#fec524}
+:fullscreen .sound-controls{display:none}
+#mix{border-radius:9px;background:#071934;padding:8px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#mix label{display:flex;align-items:center;gap:5px;font-size:14px}
+#mix input{accent-color:#fec524;padding:0}
+#courtStatus{color:#9ed4ff;font-size:13px}
+.pt-event-overlay{overflow:hidden}
+.pt-event-overlay.show{background:radial-gradient(ellipse,#020716 10%,#04122ebd 55%,#07153280)}
+.pt-event-overlay .pt-event-banner{width:86vw;min-height:49vh;max-width:92vw}
+.pt-event-overlay .pt-event-main{font-size:min(4.45vw,8.2vh);line-height:1}
+.pt-event-overlay .pt-event-sub{font-size:2vw}
+.pt-event-overlay .event-score{font-size:1.65vw}
+.pt-event-overlay .illustrated .arena-art{overflow:visible}
+.pt-event-overlay .arena-art svg{overflow:visible}
+.pt-event-overlay .event-face:not([hidden])~.arena-art{right:9%;width:22%}
+.spark-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.spark-burst i{position:absolute;left:50%;top:50%;height:.28vw;width:3vw;opacity:0;background:linear-gradient(90deg,transparent,#fec524);border-radius:4px}
+.spark-burst i:nth-child(3n){background:#64daff}
+.spark-burst i:nth-child(4n){background:#fff}
+.debris{position:absolute;pointer-events:none;overflow:visible}
+.debris .pt-event-banner{position:absolute;inset:0;margin:0;box-shadow:none}
+.show .debris *,.show .debris *::after{animation:none!important}
+.show[data-motion=heart] .pt-event-banner{background:radial-gradient(circle at 81% 50%,#981934,#270b21 37%,#02091b 85%);border-color:#ff4755}
+.show[data-motion=heart] .pt-event-banner::after{display:none}
+.show[data-motion=heart] .arena-art{filter:drop-shadow(0 0 1.7vw #ff0a37)}
+.show[data-motion=heart] .pt-event-main{color:white;text-shadow:0 0 2vw #ff254c}
+.show[data-motion=win] .pt-event-banner{box-shadow:0 0 5vw #ffca38}
+.show[data-motion=cards] .pt-event-banner{background:radial-gradient(circle at 80% 60%,#3252ae,#051439 55%,#020c20)}
+.show[data-motion=cards] .fx-deal{animation-duration:.75s}
+@media(prefers-reduced-motion:no-preference){
+ .show .fx-heart{animation:lub .82s infinite}
+ @keyframes lub{0%,46%,100%{transform:scale(.84)}16%{transform:scale(1.13)}24%{transform:scale(.94)}34%{transform:scale(1.04)}}
+ .show .fx-bucket{animation:bucket 3s both}
+ @keyframes bucket{
+  0%{transform:translate(-205px,10px);animation-timing-function:ease-in}
+  10%{transform:translate(-141px,76px) scaleY(.84);animation-timing-function:ease-out}
+  24%{transform:translate(-46px,-113px) rotate(130deg);animation-timing-function:ease-in}
+  36%{transform:translate(0,-12px) rotate(260deg)}
+  46%{transform:translate(0,63px) rotate(320deg)}
+  52%{transform:translate(-9px,82px) scaleY(.82);animation-timing-function:ease-out}
+  62%{transform:translate(-32px,5px) rotate(125deg);animation-timing-function:ease-in}
+  72%{transform:translate(-58px,83px) scaleY(.8);animation-timing-function:ease-out}
+  81%{transform:translate(-75px,48px) rotate(-70deg);animation-timing-function:ease-in}
+  90%{transform:translate(-93px,83px)}
+  100%{transform:translate(-108px,80px) rotate(-130deg)}
+ }
+ .show .fx-net{animation:swish 3s both;transform-origin:top!important}
+ @keyframes swish{0%,35%,60%,100%{transform:scale(1)}43%{transform:scale(.83,1.39)}49%{transform:scale(1.15,.84)}}
+}
 </style>
 <body>
 <main>
-<header><div class="side"><img src="assets/venue-logo.png" alt="Paradise Tavern"><span class="nuggets-word">Nuggets</span><span class="watch-title" aria-label="Game Watch Experience"><span>GAME</span> <span>WATCH</span> <span>EXPERIENCE</span></span></div><button onclick="document.documentElement.requestFullscreen()">Full screen</button></header>
+<header><div class="side"><img src="assets/venue-logo.png" alt="Paradise Tavern"><span class="nuggets-word">Nuggets</span><span class="watch-title" aria-label="Game Watch Experience"><span>GAME</span> <span>WATCH</span> <span>EXPERIENCE</span></span></div><div class="sound-controls"><button id="courtSwitch">Sound off</button><button onclick="document.documentElement.requestFullscreen()">Full screen</button></div></header>
 <!-- 1. PRE-GAME CONTINUOUS FEED -->
 <section class="main" id="view-pre">
  <div class="pre-feed-stage">
@@ -363,6 +414,7 @@ header .side img{margin:0;object-fit:contain}
  <button style="float:right" onclick="byId('ops').close()">Close ×</button>
  <small>PARADISE TAVERN / GAME OPS</small><h2>Run the room</h2>
  <p>Press O on this display to open. Settings stay in this browser. Camera and mic require a fresh start.</p>
+ <div id="mix"><button id="courtPower">Enable sound</button><button id="courtCheck">Sound check</button><label>Volume <input id="courtVolume" type="range" min="0" max="100" value="40"><span id="courtPercent"></span></label><label><input id="courtBed" type="checkbox" checked> Crowd ambience</label><span id="courtStatus">Press M to toggle sound on this device</span></div>
  <p>Test a banner on this screen. Live reactions continue automatically. Tap the banner to return.</p>
  <div id="tests"></div>
  <h3>Optional fan activities</h3>
@@ -448,6 +500,85 @@ function rivalColor(team){
 // Share the artwork and timing between the TV and OPS previews.
 const REACTION_MS=3000
 const displayTime=kind=>kind==='OFFER'?4500:REACTION_MS
+function motionType({kind:k,title:t,group:g,sub:s}){
+ if(k==='OFFER')return 'offer'
+ if(g==='win'||t==='NUGGETS WIN!')return 'win'
+ if(/CLUTCH|TIE GAME/.test(t))return 'heart'
+ if(/JOKER/.test(t))return 'cards'
+ if(/D-FENCE|ONE MORE STOP|NOT IN OUR HOUSE/.test(t))return 'wall'
+ if(/NOISE|LOUDER|CLAP|EVERYBODY UP/.test(t))return 'noise'
+ if(/HEAT\?|ON FIRE/.test(t))return 'heat'
+ if(/20-POINT/.test(t))return 'mountain'
+ if(/HEATING UP|UNSTOPPABLE|MILE HIGH MAGIC/.test(t))return 'run'
+ if(/TIMEOUT/.test(t)||k==='FOUL_OUT')return 'break'
+ if(/THANK YOU|AIRRR|BETTER LUCK/.test(t))return 'miss'
+ if(/TAKE THAT/.test(t))return 'steal'
+ if(/PACK YOUR BAGS/.test(t))return 'travel'
+ if(/BYE BYE/.test(t))return 'out'
+ if(/ANSWER BACK|GET IT BACK/.test(t))return 'answer'
+ if(/SILENCE/.test(t))return 'quiet'
+ if(k==='DUNK'||/GORDON AIRLINES/.test(t))return 'dunk'
+ if(k==='THREE_POINTER'||/BLUE ARROW|BUZZER/.test(t))return 'hoop'
+ return 'impact'
+}
+function bigShow(overlay,banner,mode,seconds){
+ overlay.dataset.motion=mode
+ overlay.querySelectorAll('.debris,.spark-burst').forEach(el=>el.remove())
+ clearTimeout(overlay.breakTimer)
+ for(const a of banner.getAnimations())a.cancel()
+ banner.style.visibility=''
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const shatter=['wall','win','mountain','heat','dunk','steal','out'].includes(mode)
+ const duration=seconds*1000
+ const frames=[]
+ function pose(ms,transform){frames.push({offset:ms/duration,transform})}
+ const still='translateX(0) scale(1) rotate(0deg)'
+ pose(0,['heart','win','mountain'].includes(mode)?'scale(.38) rotate(-6deg)':'translateX(-112vw) skewX(-14deg)')
+ pose(230,'translateX(2.5vw) scale(1.045) rotate(.6deg)')
+ pose(310,still)
+ function shake(at){
+  for(let i=0;i<7;i++)pose(at+i*38,'translate('+((7-i)*(i%2?1:-1))+'px,'+(i%3-1)*4+'px) rotate('+(i%2?-.38:.38)+'deg)')
+  pose(at+270,still)
+ }
+ if(shatter||mode==='noise')shake(mode==='dunk'?1050:320)
+ if(mode==='noise'){shake(1100);shake(1980)}
+ if(mode==='heart')for(const at of [1030,1850]){pose(at-80,still);pose(at,'scale(1.072)');pose(at+100,still);pose(at+160,'scale(1.04)');pose(at+310,still)}
+ if(mode==='run'||mode==='cards'){pose(650,'rotate(-1deg) scale(1.03)');pose(900,still);pose(1320,'scale(1.055)');pose(1650,still)}
+ pose(duration-350,still)
+ if(!shatter){pose(duration-240,'translateX(-2vw)');pose(duration,'translateX(115vw) skewX(-14deg)')}
+ banner.animate(frames,{duration,easing:'linear',fill:'forwards'})
+ const burst=document.createElement('div')
+ burst.className='spark-burst';burst.setAttribute('aria-hidden','true')
+ overlay.prepend(burst)
+ const count=mode==='win'?50:26
+ for(let i=0;i<count;i++){
+  const dot=document.createElement('i'),angle=i*2.39996,r=35+Math.random()*44
+  burst.append(dot)
+  dot.animate([{transform:'rotate('+angle+'rad) translateX(4vw)',opacity:1},{transform:'rotate('+angle+'rad) translateX('+r+'vw) scaleX(2)',opacity:0}],{delay:(mode==='dunk'?1000:218)+i%5*26,duration:450+i%6*90,easing:'ease-out',iterations:mode==='win'?3:1})
+ }
+ if(!shatter)return
+ overlay.breakTimer=setTimeout(()=>{
+  if(!overlay.classList.contains('show'))return
+  const layer=document.createElement('div')
+  layer.className='debris';layer.setAttribute('aria-hidden','true')
+  const w=banner.offsetWidth,h=banner.offsetHeight
+  layer.style.width=w+'px';layer.style.height=h+'px'
+  const front=banner.cloneNode(true)
+  for(const e of [front,...front.querySelectorAll('[id]')])e.removeAttribute('id')
+  front.style.height=h+'px'
+  for(let i=0;i<10;i++){
+   const part=front.cloneNode(true),a=i*36,b=a+36
+   const edge=v=>(50+100*Math.cos(v*Math.PI/180))+'% '+(50+100*Math.sin(v*Math.PI/180))+'%'
+   part.style.clipPath='polygon(50% 50%,'+edge(a-.15)+','+edge(b+.15)+')'
+   layer.append(part)
+   const dir=(a+18)*Math.PI/180
+   part.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(dir)*34+'vw,'+Math.sin(dir)*48+'vh) rotate('+(i%2?25:-30)+'deg)',opacity:0}],{duration:310,easing:'ease-in',fill:'forwards'})
+  }
+  overlay.append(layer);banner.style.visibility='hidden'
+  setTimeout(()=>layer.remove(),380)
+ },duration-335)
+}
+
 function arenaArt(x,banner){
  const {title:t,kind:k,group:g}=x
  const navy='#061632',gold='#fec524',ice='#75e8ff',red='#ff664e',white='#fff'
@@ -462,7 +593,10 @@ function arenaArt(x,banner){
  const stamp=s=>motion('slam',circle(82,navy,gold,7)+circle(70,'none',white,2)+txt(s, s.length>2?49:77))
  const bars=multi(11,i=>`<rect class="fx-eq" x="${14+i*20}" y="${45+Math.abs(5-i)*10}" width="13" rx="6" height="${150-Math.abs(5-i)*20}" fill="${i%3?gold:ice}" style="animation-delay:-${i*.148}s"/>`)
  let art=''
- if(k==='DEFENSE'){
+ if(['hoop','dunk'].includes(motionType(x))){
+  const net=multi(6,i=>path('M'+(60+i*21)+' 111l'+(30-i*9)+' 64','none',white,3))
+  art=path('M185 108H208V15M208 25H228V119H208','none',ice,7)+path('M57 109Q120 73 183 109','none',red,7)+motion('bucket','<g transform="translate(36 36) scale(.7)">'+ball+'</g>')+motion('net',net+path('M64 118L147 173M78 113L152 156M160 118L93 173M144 113L80 156','none',white,3))+path('M57 108Q119 126 183 108','none',red,9)+txt(k==='DUNK'||t==='GORDON AIRLINES'?'+2':k==='THREE_POINTER'||t==='BLUE ARROW'?'+3':'★',42,47,gold)
+ }else if(k==='DEFENSE'){
   const fence=multi(6,i=>path('M'+(i*17)+' 35V205','none',ice,5))+path('M0 65H91M0 165H91','none',white,8)
   art=motion('left',fence)+motion('right','<g transform="translate(150 0)">'+fence+'</g>')+motion('slam',path('M120 13L203 43V117Q194 183 120 224Q46 183 37 117V43Z',navy,gold,9)+txt('D',118,108))
  }else if(/NOISE|LOUDER|CLAP YOUR HANDS/.test(t))art=bars
@@ -471,7 +605,7 @@ function arenaArt(x,banner){
  }else if(/DENVER RUN/i.test(x.sub)&&x.group==='runs'||['HEATING UP','MILE HIGH MAGIC','UNSTOPPABLE'].includes(t)){
   art=multi(3,i=>motion('dash',path('M'+(16+i*63)+' 35l64 85 -64 85','none',i===2?gold:ice,21),i*.12))+path('M10 89H230L218 153H0Z',navy,white,3)+txt(x.mark,56)
  }else if(/CLUTCH|TIE GAME/.test(t)){
-  art=motion('pulse',circle(82,navy,red,7))+path('M18 123H76L95 84L119 164L142 53L163 123H225','none',white,7)+motion('trace',path('M18 123H76L95 84L119 164L142 53L163 123H225','none',gold,8))
+  art=motion('heart',path('M120 220C90 194 7 142 8 81C9 18 79 2 120 53C161 2 231 18 232 81C233 142 150 194 120 220Z','#ed133f','#ff8394',5)+path('M33 80Q43 39 78 49','none',white,7))+path('M18 123H76L95 84L119 164L142 53L163 123H225','none',white,7)+motion('trace',path('M18 123H76L95 84L119 164L142 53L163 123H225','none',gold,8))
  }else if(g==='win'||t==='NUGGETS WIN!'){
   art=motion('spin',rays)+motion('lift',path('M85 67H43Q43 121 97 121M155 67H197Q197 121 143 121','none',gold,12)+path('M73 50H167Q167 134 130 143V164L165 178V188H75V178L110 164V143Q73 134 73 50Z',gold,white)+txt('★',46,89,navy))
  }else if(t==='20-POINT LEAD'){
@@ -538,6 +672,9 @@ function paintEvent(x,overlay,opp){
  }
  arenaArt(x,banner)
  overlay.classList.add('show')
+ const mode=motionType(x)
+ bigShow(overlay,banner,mode,displayTime(x.kind)/1000)
+ court.play(mode,overlay!==byId('ptEventOverlay'))
 }
 function setPhase(mode){
  if(!['auto','pre','live','half','final'].includes(mode))return
@@ -555,6 +692,7 @@ function switchView(mode){
  clearTimeout(halfTimer)
  halfCombo.hidden=true
  if(mode!=='pre')hidePre()
+ if(shown&&mode&&mode!=='final')court.play('change')
  shown=mode
  const title=document.querySelector('.watch-title')
  if(title){title.style.display='none';void title.offsetWidth;title.style.display=''}
@@ -564,7 +702,7 @@ function switchView(mode){
  byId('teamStats').hidden=!mode||mode==='pre'
  if(mode==='half'){
   function rotateHalf(){
-   if(halfCombo.hidden)comboBackground(halfCombo)
+   if(halfCombo.hidden){comboBackground(halfCombo);court.play('offer')}
    halfCombo.hidden=!halfCombo.hidden
    halfTimer=setTimeout(rotateHalf,halfCombo.hidden?36000:12000)
   }
@@ -770,9 +908,138 @@ function checkPlay(e,g){
 }
 const ops=byId('ops'),fan=byId('fan'),params=new URLSearchParams(location.search)
 const playMode=params.get('play')
+const court=(()=>{
+ let ctx,master,bed,bus,clip,loading,enabled=false,mutedForMic=false,noise,ambient=true
+ const level=byId('courtVolume')
+ try{level.value=localStorage.getItem('pt-volume')||40;ambient=localStorage.getItem('pt-bed')!=='off'}catch{}
+ byId('courtBed').checked=ambient
+ function update(){
+  byId('courtPower').textContent=enabled?'Mute arena':'Enable sound'
+  byId('courtSwitch').textContent=enabled?'Sound on':'Sound off'
+  byId('courtPercent').textContent=level.value+'%'
+  if(ctx){
+   master.gain.setTargetAtTime(enabled&&!mutedForMic?Number(level.value)/100:0,ctx.currentTime,.018)
+   bed.gain.setTargetAtTime(enabled&&ambient ? .48 : 0,ctx.currentTime,.25)
+  }
+ }
+ function stop(){
+  if(!bus)return
+  const old=bus
+  old.gain.setTargetAtTime(0,ctx.currentTime,.012)
+  setTimeout(()=>old.disconnect(),100)
+  bus=null
+ }
+ async function unlock(){
+  try{
+   if(!ctx){
+    ctx=new AudioContext()
+    master=ctx.createGain();bed=ctx.createGain();bed.connect(master)
+    const comp=ctx.createDynamicsCompressor()
+    comp.threshold.value=-12;comp.ratio.value=8;comp.attack.value=.004
+    master.connect(comp).connect(ctx.destination)
+    noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate)
+    const data=noise.getChannelData(0)
+    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+   }
+   const resuming=ctx.resume()
+   enabled=true;update()
+   await resuming
+   if(!loading)loading=fetch('assets/courtside.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).then(buffer=>{
+    clip=buffer
+    // Crossfade the ends of the audience track before looping it.
+    const sr=ctx.sampleRate,n=Math.floor(sr*3.4),fade=Math.floor(sr*.38)
+    const loop=ctx.createBuffer(2,n,sr)
+    for(let ch=0;ch<2;ch++){
+     const src=clip.getChannelData(Math.min(ch,clip.numberOfChannels-1)),dst=loop.getChannelData(ch)
+     const offset=Math.floor(sr*8.56)
+     dst.set(src.subarray(offset,offset+n))
+     for(let i=0;i<fade;i++){const j=n-fade+i;dst[j]=dst[j]*(1-i/fade)+src[offset-fade+i]*i/fade}
+    }
+    const crowd=ctx.createBufferSource();crowd.buffer=loop;crowd.loop=true;crowd.connect(bed);crowd.start()
+    byId('courtStatus').textContent='Courtside audio ready'
+   }).catch(()=>{loading=null;byId('courtStatus').textContent='Crowd sample unavailable. Sound effects only. Try Sound check again.'})
+   await loading
+   return enabled&&ctx.state==='running'
+  }catch{enabled=false;update();byId('courtStatus').textContent='Audio unavailable. Check the browser sound settings.';return false}
+ }
+ function play(mode,preview=false){
+  if(!enabled||mutedForMic||!ctx||ctx.state!=='running'||(!preview&&ops.open))return
+  stop()
+  bus=ctx.createGain();bus.connect(master)
+  const at=ctx.currentTime+.012
+  function envelope(node,delay,duration,volume,attack=.009,tail=.055){
+   const gain=ctx.createGain(),start=at+delay
+   node.connect(gain).connect(bus)
+   gain.gain.setValueAtTime(0,start)
+   gain.gain.linearRampToValueAtTime(volume,start+attack)
+   gain.gain.setValueAtTime(volume,start+Math.max(attack,duration-tail))
+   gain.gain.linearRampToValueAtTime(0,start+duration)
+   return start
+  }
+  function sample(offset,d,len,v,rate=1){
+   if(!clip)return
+   const src=ctx.createBufferSource();src.buffer=clip;src.playbackRate.value=rate
+   const start=envelope(src,d,len,v,.008,Math.min(.45,len*.33))
+   src.start(start,offset);src.stop(start+len)
+  }
+  function hit(d,f=150,end=49,v=.38,len=.24,wave='sine'){
+   const osc=ctx.createOscillator(),start=envelope(osc,d,len,v,.007,len-.01)
+   osc.type=wave;osc.frequency.setValueAtTime(f,start);osc.frequency.exponentialRampToValueAtTime(end,start+len*.72)
+   osc.start(start);osc.stop(start+len)
+  }
+  function rush(d,len,f,to,v=.34){
+   const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter()
+   src.buffer=noise;src.connect(filter);filter.type='bandpass';filter.Q.value=1.2
+   const start=envelope(filter,d,len,v,len*.37,len*.6)
+   filter.frequency.setValueAtTime(f,start);filter.frequency.exponentialRampToValueAtTime(to,start+len)
+   src.start(start);src.stop(start+len)
+  }
+  const bounce=(d,r=1)=>{sample(13.72,d,.43,.95,r);hit(d+.04,172,78,.26,.17)}
+  const cheer=(d,v=1)=>sample(2.53,d,2.95-d,v,.96+Math.random()*.07)
+  const crash=d=>{hit(d,192,41,.62,.42);rush(d,.28,3000,145,.6);hit(d,640,240,.12,.16,'triangle')}
+  const clap=d=>{rush(d,.09,2800,1100,.48);rush(d+.026,.085,1800,850,.38)}
+  if(mode==='heart'){
+   for(const d of [.21,1.03,1.85,2.67]){hit(d,110,49,.55,.17);hit(d+.16,92,53,.34,.13)}
+   return
+  }
+  rush(0,.34,210,2400,.27)
+  switch(mode){
+   case 'hoop':case 'dunk':
+    bounce(.26);sample(10.79,.48,.5,.58)
+    if(mode==='dunk')crash(1.05)
+    rush(1.06,.29,7500,980,.67);clap(1.14);bounce(1.53,.91);bounce(2.12,1.1);cheer(1,.98);break
+   case 'wall':crash(.31);clap(.35);bounce(.97);bounce(1.54);cheer(.42,.87);break
+   case 'noise':for(let j=0;j<5;j++)clap(.28+j*.46);cheer(.04,1.48);break
+   case 'cards':for(let j=0;j<3;j++){rush(.19+j*.16,.19,550,6600,.48);clap(.29+j*.16)}hit(.63);cheer(.55,1.12);break
+   case 'miss':hit(.53,930,480,.21,.22,'triangle');clap(.53);bounce(1.28);cheer(.64,.8);break
+   case 'win':crash(.26);cheer(.01,1.65);for(let j=0;j<7;j++)clap(.48+j*.32);break
+   case 'break':case 'out':sample(10.83,.22,.6,.76);bounce(.96);clap(1.47);cheer(1,.56);break
+   case 'offer':hit(.26,620,600,.14,.48);hit(.32,1190,1160,.075,.46);clap(.32);cheer(.38,.64);break
+   case 'run':case 'mountain':bounce(.22);bounce(.64,1.04);bounce(.98,1.14);crash(1.32);cheer(.73,1.28);break
+   case 'steal':sample(10.8,.14,.55,.67);bounce(.45);rush(.85,.35,5500,200);cheer(.7);break
+   case 'quiet':rush(.22,.57,2800,500,.15);break
+   case 'travel':for(let j=0;j<3;j++)sample(10.8,.1+j*.32,.3,.55,1+j*.09);cheer(.8,.75);break
+   case 'answer':bounce(.26);bounce(.84);clap(1.33);clap(1.55);cheer(1.1,.85);break
+   case 'heat':rush(.22,.85,130,1050,.54);crash(.4);cheer(.8,1.2);break
+   case 'change':bounce(.21);clap(.65);cheer(.57,.75);break
+   default:hit(.25);bounce(.61);cheer(.34,.92)
+  }
+  if(['win','wall','dunk','mountain','heat'].includes(mode))rush(2.59,.37,7400,190,.42)
+ }
+ const check=async()=>{if(await unlock())play('hoop',true)}
+ const toggle=()=>{if(enabled){enabled=false;stop();update()}else check()}
+ byId('courtPower').onclick=byId('courtSwitch').onclick=toggle
+ byId('courtCheck').onclick=check
+ level.oninput=()=>{update();try{localStorage.setItem('pt-volume',level.value)}catch{}}
+ byId('courtBed').onchange=e=>{ambient=e.target.checked;update();try{localStorage.setItem('pt-bed',ambient?'on':'off')}catch{}}
+ if(!playMode)document.addEventListener('keydown',e=>{if(!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key.toLowerCase()==='m')toggle()})
+ update()
+ return {play,stop,mic(value){mutedForMic=value;if(value)stop();update()}}
+})()
+
 let activeUse='',stream,audio,frame,ending,nonce=0
 function stopMedia(){
- nonce++;activeUse=''
+ court.mic(false);nonce++;activeUse=''
  clearTimeout(ending);cancelAnimationFrame(frame)
  stream?.getTracks().forEach(t=>t.stop());stream=null
  audio?.close();audio=null
@@ -781,6 +1048,8 @@ function stopMedia(){
  for(const id of ['camera','volume','scan'])byId(id).hidden=true
 }
 function present(key,ms,title){
+ if(key==='tables'||key==='meter')court.mic(true)
+ else court.play(key==='cam'?'noise':'offer')
  activeUse=key;fan.dataset.mode=key;ops.close();clearArena()
  byId('fanCopy').textContent=title
  byId('fanScore').textContent=contextLine||'PARADISE TAVERN'
@@ -820,7 +1089,7 @@ async function mediaStart(key){
     if(elapsed>=2){scores[i]+=level;samples[i]++}
    }else{
     const [l,r]=scores.map((v,j)=>Math.round(v/(samples[j]||1)))
-    meter.hidden=true;copy.textContent=samples.includes(0)?'TRY AGAIN':(l===r?'TIE GAME':'TABLE '+labels[l>r?0:1]+' WINS!')+'\n'+l+' – '+r
+    court.mic(false);court.play('win');meter.hidden=true;copy.textContent=samples.includes(0)?'TRY AGAIN':(l===r?'TIE GAME':'TABLE '+labels[l>r?0:1]+' WINS!')+'\n'+l+' – '+r
     stream.getTracks().forEach(t=>t.stop());return
    }
    frame=requestAnimationFrame(tick)
@@ -855,6 +1124,7 @@ function setupTests(){
  let timer
  function endTest(){
   clearTimeout(timer)
+  if(preview.classList.contains('show'))court.stop()
   preview.classList.remove('show')
  }
  preview.onclick=endTest
@@ -1134,6 +1404,8 @@ function showPreSlide(idx){
  if(!pre.classList.contains('active'))return
  const slides=pre.querySelectorAll('.pre-slide')
  preSlideIdx=idx%slides.length
+ if(preSlideIdx===2)court.play('change')
+ if(preSlideIdx===3)court.play('offer')
  shufflePhoto(preSlideIdx)
  if(preSlideIdx===3)comboBackground(byId('preSlide3').querySelector('.combo'))
  slides.forEach((s,i)=>{
