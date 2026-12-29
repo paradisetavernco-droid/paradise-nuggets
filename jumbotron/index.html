@@ -178,6 +178,48 @@ body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:
 #view-live::before{background:linear-gradient(120deg,#042c6c77,transparent 50%,#ff67252b),linear-gradient(0deg,#03112bed,transparent 80%)}
 .live-grid .card:not(.center-score){background:linear-gradient(115deg,#071930f5,#03132bdc)}
 .combo::after{background:url("assets/combo-naan.jpg") center 49%/cover}
+#ops,#guest,#fan{color:white;background:linear-gradient(130deg,#123762,#031126 75%);font:600 16px/1.4 Arial;text-align:left}
+#ops{width:min(620px,97vw);border:1px solid #456183;padding:24px;border-radius:18px;max-height:94dvh;overflow:auto}
+#ops::backdrop{background:#010919b8}
+#ops h2,#guest h1{margin:5px 0;font-size:32px;letter-spacing:-1px}
+#ops p,#guest p{color:#c1d5ec;font-size:14px}
+#ops small,#guest small{color:#fec524;letter-spacing:2px}
+#ops button,#guest button,#ops input,#guest input,#guest select,#stopFan{border-radius:7px;padding:10px;background:#16375b;border:1px solid #567398;color:white;font:bold 15px Arial;margin:4px;max-width:96%}
+#ops button,#guest button,#stopFan{cursor:pointer}
+#ops button:hover,#guest button{color:#031126;background:#fec524}
+#ops input[type=number],#guest input{width:76px}
+#switches{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:5px}
+#switches label{background:#ffffff0d;padding:8px;font-size:14px;border-radius:6px;cursor:pointer}
+#switches input{vertical-align:middle;accent-color:#fec524;width:18px;height:18px}
+#fan{position:fixed;z-index:110000;inset:6vh 7vw;border-radius:2vw;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3vh;box-shadow:0 0 0 100vw #000b;border:3px solid #fec524;background:linear-gradient(115deg,#061932ee,#000923bb),url(assets/game-night-6.jpg) center/cover}
+#fanCopy{font-size:5vw;font-weight:1000;font-style:italic;text-align:center;color:#ffcb2d;white-space:pre-line;text-shadow:0 4px 16px #000}
+#fanScore{position:absolute;bottom:2vh;background:#061932;padding:1vh 2vw;border-radius:1vw;font-size:1.8vw}
+#volume{width:70%;height:10vh;accent-color:gold}
+#scan{width:min(43vh,45vw);image-rendering:pixelated}
+#camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#camera:not([hidden])+#fanCopy{position:absolute;top:3%;left:3%;font-size:3vw}
+#stopFan{position:absolute;right:1%;top:1%}
+body.guest{overflow:auto;height:auto;font-size:16px}
+body.guest main,body.guest .dev-controls{display:none!important}
+#guest{max-width:560px;min-height:100dvh;margin:auto;padding:6vh 5%}
+#guest form{padding:16px;background:#ffffff0c;border-radius:14px;margin:14px 0}
+#guest button:disabled{opacity:.45}
+#guest h3{margin-top:0}
+[data-event=OFFER] .pt-event-banner{background:linear-gradient(90deg,#041329 45%,transparent 90%),url(assets/combo-naan.jpg) right center/cover}
+[data-event=OFFER] .pt-event-banner::after{display:none}
+[data-event=DEFENSE] .pt-event-banner::after{background:repeating-linear-gradient(45deg,white 0 3px,transparent 3px 27px),repeating-linear-gradient(-45deg,white 0 3px,transparent 3px 27px);opacity:.55}
+[data-event=ARENA] .event-mark,[data-event=WIN] .event-mark{font-size:7vw}
+@media(prefers-reduced-motion:no-preference){
+.show:is([data-event=DEFENSE],[data-event=CHANT]) .event-mark{animation:beat .6s infinite alternate}
+.show[data-event=DEFENSE] .pt-event-banner::after{animation:rattle .18s infinite alternate}
+.show[data-event=RIVAL] .pt-event-main{animation:slam .45s ease-out}
+.show[data-event=STAR] .event-mark{animation:shoot .65s ease-out}
+.show[data-event=WIN]::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 5px 9px at 20% 10%,#ffce36 95%,transparent),radial-gradient(ellipse 7px 4px at 80% 70%,#5ef 95%,transparent),radial-gradient(ellipse 3px 7px at 50% 40%,white 95%,transparent);background-size:117px 161px,137px 127px,94px 177px;animation:rain 4s linear infinite}
+@keyframes rain{to{background-position:117px 644px,-137px 635px,94px 531px}}
+@keyframes beat{to{transform:scale(1.22);color:#ffce36}}
+@keyframes rattle{to{transform:translateX(8px) skew(-18deg)}}
+@keyframes shoot{from{transform:translate(-35vw,14vh) rotate(-150deg);opacity:0}}
+}
 </style>
 <body>
 <main>
@@ -252,7 +294,43 @@ body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:
  <button onclick="triggerEvent('DUNK','DEN','#50 A. Gordon','Rim-rattling throwdown!')">DUNK</button>
  <button onclick="triggerEvent('LEAD_CHANGE','DEN','NUGGETS TAKE LEAD','Momentum Shift')">LEAD</button>
  <button onclick="triggerEvent('FOUL_OUT','MIN','Foul Trouble','5th Personal Foul')">FOUL</button>
-</nav>
+<button onclick="ops.showModal()">OPS</button></nav><dialog id="ops">
+ <button style="float:right" onclick="byId('ops').close()">Close ×</button>
+ <small>PARADISE TAVERN / GAME OPS</small><h2>Run the room</h2>
+ <p>Press O on this display to open. Settings stay in this browser. Camera and mic require a fresh start.</p>
+ <div id="switches"></div>
+ <h3>Preview on this screen</h3>
+ <div id="samples"></div>
+ <h3>Fan zone</h3>
+ <p>Use with guest consent. Final picks also invite guests automatically before tip-off and at halftime. Local camera and mic only. Audio measures room energy on a relative scale. No recording or streaming.</p>
+ <button data-use="cam" onclick="mediaStart('cam')">Show Fan Cam · 12s</button>
+ <button data-use="meter" onclick="mediaStart('meter')">Measure noise · 12s</button>
+ <div data-use="tables">
+  <label>Table A <input id="leftTable" type="number" min="1" max="999" value="1"></label>
+  <label>Table B <input id="rightTable" type="number" min="1" max="999" value="2"></label>
+  <button onclick="mediaStart('tables')">Start cheer-off</button>
+ </div>
+ <button id="showPicks" onclick="showQR()">Show guest QR · 30s</button>
+ <button onclick="stopMedia();clearArena()">Clear effects</button>
+ <p id="feedback" role="status"></p>
+</dialog>
+<aside id="fan" hidden>
+ <video id="camera" muted playsinline hidden></video>
+ <div id="fanCopy"></div><meter hidden id="volume" min="0" max="100"></meter>
+ <img id="scan" alt="Scan to make your game picks" hidden>
+ <small id="fanScore"></small><button id="stopFan" onclick="stopMedia()">Stop ×</button>
+</aside>
+<section id="guest" hidden>
+ <small>PARADISE TAVERN / GAME NIGHT</small><h1>Make your picks</h1>
+ <h2 id="match">Connecting…</h2>
+ <p>Just for fun. Your picks and results stay on this phone. Keep this page open for updates.</p>
+ <form id="finishPick" hidden><h3>Predict the final score</h3><label>DEN <input id="denPick" type="number" required min="0" max="300"></label>
+ <label><span id="otherLabel"></span> <input id="oppPick" type="number" required min="0" max="300"></label>
+ <button>Lock pick</button><p id="result"></p></form>
+ <form id="nextPick" hidden><h3>Who scores next?</h3><select id="names" required></select><button>Pick player</button><p id="outcome"></p></form>
+ <p id="guestStatus"></p>
+</section>
+
 <template id="combo">
  <div class="card combo">
   <div class="phase-label">DENVER NUGGETS &nbsp; • &nbsp; GAME NIGHT</div>
@@ -274,7 +352,7 @@ const pin=new URLSearchParams(location.search).get('event')
 let games=[],lastSync=0,current='',finished='',lastGood='',lastView,failures=0
 async function get(url){
  const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(9000)})
- if(!res.ok)throw Error(res.status)
+ if(!res.ok)throw Object.assign(Error(res.status),{retry:res.status===429?Math.max(30,Number(res.headers.get('Retry-After'))||0)*1000:0})
  return res.json()
 }
 function players(box,t){
@@ -299,7 +377,7 @@ function photoStyle(el,key,i){
  el.style.setProperty(key,'url("'+backgrounds[i][0]+'")')
 }
 function comboBackground(el){photoStyle(el,'--bar',1+(barIndex++%2))}
-function triggerEvent(type,team,main,sub,player){
+function triggerEvent(type,team,main,sub,player,ms=2400){
  const banner=byId('ptEventBanner'),face=byId('eventFace')
  const overlay=byId('ptEventOverlay')
  overlay.classList.remove('show')
@@ -328,7 +406,7 @@ function triggerEvent(type,team,main,sub,player){
  byId('eventScore').textContent=''
  overlay.classList.add('show')
  clearTimeout(overlayTimer)
- overlayTimer=setTimeout(()=>overlay.classList.remove('show'),2400)
+ overlayTimer=setTimeout(()=>overlay.classList.remove('show'),ms)
 }
 function setPhase(mode){
  if(!['auto','pre','live','half','final'].includes(mode))return
@@ -339,6 +417,7 @@ function setPhase(mode){
 }
 function switchView(mode){
  if(shown===mode)return
+ clearArena();if(activeUse)stopMedia()
  clearTimeout(overlayTimer)
  byId('ptEventOverlay').classList.remove('show')
  clearTimeout(halfTimer)
@@ -367,34 +446,361 @@ function roster(box,t){
  const d=box.players?.find(p=>p.team.abbreviation===t.abbr)?.statistics?.[0]
  return (d?.athletes||[]).filter(p=>!p.didNotPlay&&p.stats?.length).map(p=>{
   const stat=k=>Number(p.stats[d.keys.indexOf(k)])||0
-  return {name:p.athlete.displayName||p.athlete.shortName,abbr:t.abbr,pts:stat('points'),reb:stat('rebounds'),ast:stat('assists'),pf:stat('fouls'),id:p.athlete.id,portrait:p.athlete.headshot?.href}
+  return {name:p.athlete.displayName||p.athlete.shortName,abbr:t.abbr,pts:stat('points'),reb:stat('rebounds'),ast:stat('assists'),blk:stat('blocks'),stl:stat('steals'),pf:stat('fouls'),id:p.athlete.id,portrait:p.athlete.headshot?.href}
  })
 }
 function spotlight(p){
  return p?'<strong>'+esc(p.abbr)+' · '+esc(p.name)+'</strong> &nbsp; '+p.pts+' PTS · '+p.reb+' REB · '+p.ast+' AST':'Awaiting box score'
 }
-function checkPlay(e,g){
- const c=g.header.competitions[0],play=g.plays?.at(-1)
- const scores=['away','home'].map(side=>Number(c.competitors.find(t=>t.homeAway===side)?.score))
- const lead=Math.sign(scores[0]-scores[1]),prior=previous?.id===e.id?previous:null
- const live=gamePhase(c.status)==='live'
- const rows=e.competitors.flatMap(t=>roster(g.boxscore||{},t))
- previous={id:e.id,play:play?.id,lead:lead||prior?.lead,rows,live,at:Date.now()}
- if(!live||!prior?.live||manual!=='auto'||Date.now()-prior.at>35000)return
- const foul=rows.find(p=>p.pf>=5&&prior.rows.some(q=>q.id===p.id&&q.pf<p.pf))
- if(foul)return triggerEvent('FOUL_OUT',foul.abbr,foul.name,foul.pf+'th personal foul',foul)
- if(lead&&prior.lead&&lead!==prior.lead){
-  const t=e.competitors.find(x=>x.homeAway===(lead>0?'away':'home'))
-  return triggerEvent('LEAD_CHANGE',t.abbr,t.name.toUpperCase()+' TAKE THE LEAD','Momentum shift')
- }
- if(!play?.id||!prior.play||play.id===prior.play||!play.scoringPlay)return
- const t=c.competitors.find(x=>x.id===play.team?.id)?.team
- const scorer=rows.find(p=>p.id===play.participants?.[0]?.athlete?.id)
- const name=scorer?.name||t?.displayName
- if(!t||!name)return
- if(Number(play.scoreValue)===3)triggerEvent('THREE_POINTER',t.abbreviation,name,'Splash from deep — +3',scorer)
- else if(/dunk/i.test(play.text))triggerEvent('DUNK',t.abbreviation,name,'Rim-rattling throwdown!',scorer)
+const settingsKey='pt-arena-1'
+const groups={crowd:'Crowd prompts',rival:'Rival reactions',stars:'Player signatures & milestones',runs:'Runs & clutch moments',win:'Victory celebration',timeout:'Timeout combo',big:'20-point lead combo',cam:'Fan Cam',meter:'Noise meter',tables:'Table challenge',predict:'Predict final score',scorer:'Guess next scorer'}
+const options=Object.fromEntries(Object.keys(groups).map((k,i)=>[k,i<7]))
+try{Object.assign(options,JSON.parse(localStorage.getItem(settingsKey)||'{}'))}catch{}
+let queue=[],busy=0,queueTimer,game,contextLine='',lastPromo=0
+function clearArena(){
+ queue=[];busy=0;clearTimeout(queueTimer);clearTimeout(overlayTimer)
+ byId('ptEventOverlay').classList.remove('show')
 }
+function enqueue(group,title,sub,mark,priority=3,extra={}){
+ if(group&&!options[group])return
+ const item={group,title,sub,mark,priority,expires:Date.now()+8500,...extra}
+ queue=queue.filter(x=>x.title!==title)
+ queue.push(item)
+}
+function pump(){
+ clearTimeout(queueTimer)
+ if(activeUse){queue=[];return}
+ if(!queue.length)return
+ if(busy>Date.now()){queueTimer=setTimeout(pump,busy-Date.now()+5);return}
+ queue=queue.filter(x=>x.expires>Date.now()&&(x.preview||!x.group||options[x.group]))
+ const x=queue.sort((a,b)=>b.priority-a.priority).shift()
+ if(!x)return
+ const ms=x.ms||2400
+ triggerEvent(x.kind||'ARENA',x.team||'DEN',x.title,x.sub,x.player,ms)
+ const color=x.color||({rival:'#ff846a',stars:'#ffce38',runs:'#53e8d1',win:'#ffce38',crowd:'#79dfff',timeout:'#ffca35',big:'#ffca35'})[x.group]
+ const b=byId('ptEventBanner'),tag=byId('ptEventTag')
+ if(color){b.style.setProperty('--accent',color);b.style.borderColor=tag.style.color=color}
+ if(x.group)tag.textContent=x.tag||({rival:'DEN vs '+game?.opp,stars:'MILE HIGH • PLAYER SPOTLIGHT',runs:'DENVER • MOMENTUM',win:'FINAL • PARADISE TAVERN',crowd:'PARADISE TAVERN • FAN ZONE',timeout:'TIMEOUT • GAME-TIME COMBO',big:'20 UP • GAME-TIME COMBO'})[x.group]
+ if(x.mark)byId('eventMark').textContent=x.mark
+ byId('eventScore').textContent=contextLine
+ busy=Date.now()+ms+260
+ queueTimer=setTimeout(pump,ms+270)
+}
+function freshPlays(plays,last){
+ if(!last)return []
+ const i=plays.findIndex(p=>p.id===last.id)
+ return i>=0?plays.slice(i+1):plays.filter(p=>Number(p.sequenceNumber)>Number(last.sequenceNumber))
+}
+function seconds(clock){
+ const v=String(clock??'').split(':').map(Number)
+ return v.length===2?v[0]*60+v[1]:v[0]
+}
+function checkPlay(e,g){
+ const c=g.header.competitions[0],s=c.status,phase=gamePhase(s),ps=g.plays||[]
+ const den=c.competitors.find(t=>t.team.abbreviation==='DEN'),other=c.competitors.find(t=>t!==den)
+ if(!den||!other)return
+ const opp=other.team.abbreviation,diff=Number(den.score)-Number(other.score)
+ const home=den.homeAway==='home',margin=p=>(home?1:-1)*(p.homeScore-p.awayScore)
+ const rows=e.competitors.flatMap(t=>roster(g.boxscore||{},t))
+ const q=Number(s.period),sec=seconds(s.displayClock),clutch=q>=4&&sec<=120&&Math.abs(diff)<=5
+ const prior=previous?.id===e.id?previous:null
+ contextLine='DEN '+den.score+' – '+other.score+' '+opp+'  •  '+(s.type.shortDetail||s.displayClock||phase)
+ if(manual!=='auto'){previous=null;return}
+ const reset=!prior||Date.now()-prior.at>35000||manual!=='auto'
+ if(reset){
+  clearArena()
+  game={opp,seen:new Set(ps.map(p=>p.id)),once:new Set(),streak:new Map(),run:0,low:Math.min(diff,0),prompt:0,defense:false}
+  lastPromo=0
+ }
+ const a=game
+ previous={id:e.id,phase,rows,diff,lead:Math.sign(diff)||prior?.lead,last:ps.at(-1)||prior?.last,at:Date.now(),clutch,q}
+ if(reset)return
+ const fresh=freshPlays(ps,prior.last).filter(p=>p.id&&!a.seen.has(p.id))
+ for(const p of fresh)a.seen.add(p.id)
+ const once=(key,fn)=>{if(!a.once.has(key)){a.once.add(key);fn()}}
+ const crowd=(title,mark,sub='LET’S GO DENVER!',force=false)=>{
+  if(!options.crowd||(!force&&Date.now()-a.prompt<30000))return
+  a.prompt=Date.now()
+  enqueue('crowd',title,sub,mark,force?6:1,{kind:mark==='D'?'DEFENSE':'CHANT',expires:Date.now()+2800})
+ }
+ const rival=(title,sub,mark)=>enqueue('rival',title,sub,mark,4,{color:/^[a-f\d]{6}$/i.test(other.team.color)?'color-mix(in srgb,#'+other.team.color+' 55%,white)':'#ff907d',kind:'RIVAL'})
+ if(phase!==prior.phase){clearArena();a.defense=false}
+ if(phase==='final'){
+  if(prior.phase==='live'&&diff>0){
+   const winner=[...fresh].reverse().find(p=>p.scoringPlay&&p.team?.id===den.id&&seconds(p.clock?.displayValue)===0&&margin(p)<=p.scoreValue)
+   enqueue('win',winner?'AT THE BUZZER!':'NUGGETS WIN!',opp+' vs DEN • Celebrate at Paradise Tavern','★',12,{kind:'WIN',ms:5800})
+   pump()
+  }
+  return
+ }
+ if(phase!=='live')return
+ if(q>4&&q!==prior.q)enqueue('runs','OVERTIME','Bonus basketball • Denver vs '+opp,'OT',9)
+ if(clutch&&!prior.clutch){
+  once('clutch'+q,()=>enqueue('runs','CLUTCH MODE','Two minutes or less • Five points or closer','♥',8,{kind:'CHANT'}))
+  crowd('EVERYBODY UP!','↑','Bring it home, Denver!',true)
+ }
+ if(prior.phase!=='live'){a.run=0;pump();return}
+ let lead=prior.lead,leadChanged=false,twenty=prior.diff<20&&diff>=20
+ for(const p of fresh){
+  const text=p.text||'',id=p.team?.id,us=id===den.id,them=id===other.id
+  const player=rows.find(r=>r.id===p.participants?.[0]?.athlete?.id)
+  const made=p.scoringPlay&&Number(p.scoreValue)>0,pts=Number(p.scoreValue)
+  const m=Number.isFinite(margin(p))?margin(p):diff
+  if(made){
+   if(m&&lead&&Math.sign(m)!==lead)leadChanged=true
+   if(m)lead=Math.sign(m)
+   if(us&&m>=20&&m-pts<20)twenty=true
+   if(us&&a.low<=-10&&m>=0)once('back',()=>enqueue('runs','BACK IN IT!',Math.abs(a.low)+'-point deficit erased','↑',8))
+   a.low=Math.min(a.low,m)
+   if(!m)enqueue('runs','TIE GAME','Feel the heartbeat','♥',6,{kind:'CHANT'})
+   if(us){
+    const before=a.run;a.run+=pts
+    const n=[15,10,6].find(n=>a.run>=n&&before<n)
+    if(n)enqueue('runs',n===15?'MILE HIGH MAGIC':n===10?'UNSTOPPABLE':'HEATING UP',a.run+'–0 DENVER RUN • CLAP YOUR HANDS!',a.run+'–0',7,{kind:n===15?'WIN':'CHANT',ms:n===15?5000:2800})
+   }else if(them)a.run=0
+   const dunk=/dunk/i.test(text)
+   const signature=us&&options.stars&&player&&(/joki[cć]/i.test(player.name)?['THE JOKER','♠']:/murray/i.test(player.name)?['BLUE ARROW','➶']:/gordon/i.test(player.name)&&dunk?['GORDON AIRLINES','✈']:null)
+   if(us&&seconds(p.clock?.displayValue)===0)enqueue('runs','BEAT THE BUZZER!',player?.name||'Denver Nuggets','★',10,{kind:'WIN',ms:5000})
+   else if(signature&&(dunk||pts===3))enqueue('stars',signature[0],player.name+' • '+(dunk?'Throwdown +2':'From deep +3'),signature[1],5,{player,kind:'STAR'})
+   else if((us||them)&&(pts===3||dunk))enqueue('',player?.name||(us?'Denver':opp),dunk?'Rim-rattling throwdown!':'Splash from deep — +3',null,4,{team:us?'DEN':opp,kind:dunk?'DUNK':'THREE_POINTER',player})
+  }
+  if(us&&player&&p.shootingPlay&&!/free throw/i.test(text)){
+   const count=made?(a.streak.get(player.id)||0)+1:0
+   a.streak.set(player.id,count)
+   if(count===3)enqueue('stars','ON FIRE!',player.name+' • Three straight makes','3',7,{player,kind:'STAR'})
+  }
+  if(them){
+   if(/misses.*free throw/i.test(text))rival('THANK YOU!',opp+' missed free throw','×')
+   else if(/\bblocks\b/i.test(text))rival('NOT IN OUR HOUSE!','Denver block','✋')
+   else if(/air ?ball/i.test(text))rival('AIRRRRRBALL!',opp+' misses','○')
+   else if(/traveling/i.test(text))rival('PACK YOUR BAGS!',opp+' traveling','✈')
+   else if(/turnover/i.test(text))rival('WE’LL TAKE THAT!',opp+' turnover','↺')
+   else if(/timeout/i.test(text)&&a.run>=6)rival('FEELING THE HEAT?',opp+' timeout • '+a.run+'–0 run','!')
+   else if(/misses/i.test(text)&&q>=4&&seconds(p.clock?.displayValue)<=1&&m>0&&m<Number(p.pointsAttempted))rival('BETTER LUCK NEXT TIME!',opp+' misses at the horn','×')
+  }
+ }
+ previous.lead=Math.sign(diff)||lead
+ if(diff&&(prior.lead?prior.lead!==Math.sign(diff):leadChanged)){
+  const us=diff>0
+  enqueue('',us?'NUGGETS TAKE THE LEAD':opp+' TAKE THE LEAD',us?'Mile High Energy!':'Momentum shift','↑',6,{team:us?'DEN':opp,kind:'LEAD_CHANGE'})
+ }
+ for(const p of rows){
+  const old=prior.rows.find(r=>r.id===p.id)
+  if(!old)continue
+  if(p.pf>=5&&p.pf>old.pf)once(p.id+'f'+p.pf,()=>{
+   if(p.pf>=6&&p.abbr!== 'DEN'&&options.rival)rival('BYE BYE!',p.name+' • Fouled out','6')
+   else enqueue('',p.name,p.pf>=6?'Fouled out':'5th personal foul','!',6,{kind:'FOUL_OUT',team:p.abbr,player:p})
+  })
+  if(p.abbr!=='DEN')continue
+  const doubles=r=>[r.pts,r.reb,r.ast,r.blk,r.stl].filter(v=>v>=10).length
+  const n=doubles(p),level=[50,40,30].find(v=>old.pts<v&&p.pts>=v)
+  if(n>=2&&n>doubles(old))once(p.id+'d'+n,()=>enqueue('stars',n>=3?'TRIPLE-DOUBLE':'DOUBLE TROUBLE',p.name+' • '+p.pts+' PTS / '+p.reb+' REB / '+p.ast+' AST','★',10,{player:p,ms:5000,kind:'WIN'}))
+  if(level)once(p.id+'p'+level,()=>enqueue('stars',p.name,p.pts+' POINTS • MILE HIGH',String(level),9,{player:p,ms:5000,kind:'STAR'}))
+ }
+ const last=fresh.at(-1),text=last?.text||'',ft=text.match(/free throw (\d+) of (\d+)/i)
+ const timeout=/timeout/i.test(text)
+ const defense=[other.id,opp].includes(g.situation?.possession??c.situation?.possession)||last?.team?.id===other.id&&/offensive rebound|defensive rebound/i.test(text)||last?.team?.id===den.id&&/steals/i.test(text)
+ if(ft&&+ft[1]<+ft[2])crowd(last.team?.id===den.id?'SILENCE PLEASE':'LOUDER!',last.team?.id===den.id?'…':'!','At the line • '+(last.team?.id===den.id?'Denver':opp))
+ else if(defense&&!a.defense&&!timeout)crowd(clutch&&diff>0?'ONE MORE STOP!':'D-FENCE!','D',opp+' possession • Bring the noise!')
+ else if(timeout&&clutch)crowd('MAKE SOME NOISE!','!')
+ else if(last&&a.run>=6&&/timeout/i.test(text))crowd('CLAP YOUR HANDS!','👏')
+ if(last||defense)a.defense=!!defense
+ if(twenty){twenty=!a.once.has('20');once('20',()=>enqueue('runs','20-POINT LEAD','Denver in control','+20',9,{kind:'WIN',ms:3200}))}
+ const promo=twenty&&options.big&&!a.once.has('big')?'big':timeout&&options.timeout&&!clutch?'timeout':''
+ const hour=Number(fmt(Date.now(),{hour:'numeric',hourCycle:'h23'}))
+ if(promo&&hour>=19&&(promo==='big'||Date.now()-lastPromo>180000)){
+  if(promo==='big')a.once.add('big')
+  lastPromo=Date.now()
+  enqueue(promo,'$9 • DRINK + APP','Dine-in only • Beer 21+ • Plus tax • Ends at final buzzer','$9',promo==='big'?8:5,{kind:'OFFER',ms:4500,expires:Date.now()+6500})
+ }
+ if(last&&!timeout){
+  queue=queue.filter(x=>x.group!=='timeout')
+  if(byId('ptEventOverlay').dataset.event==='OFFER'&&byId('ptEventTag').textContent.startsWith('TIMEOUT')){byId('ptEventOverlay').classList.remove('show');busy=0}
+ }
+ pump()
+}
+const ops=byId('ops'),fan=byId('fan'),params=new URLSearchParams(location.search)
+const playMode=params.get('play')
+let activeUse='',stream,audio,frame,ending,nonce=0
+function stopMedia(){
+ nonce++;activeUse=''
+ clearTimeout(ending);cancelAnimationFrame(frame)
+ stream?.getTracks().forEach(t=>t.stop());stream=null
+ audio?.close();audio=null
+ byId('camera').srcObject=null
+ fan.hidden=true
+ for(const id of ['camera','volume','scan'])byId(id).hidden=true
+}
+function present(key,ms,title){
+ activeUse=key;ops.close();clearArena()
+ byId('fanCopy').textContent=title
+ byId('fanScore').textContent=contextLine||'PARADISE TAVERN'
+ fan.hidden=false;ending=setTimeout(stopMedia,ms)
+}
+async function mediaStart(key){
+ if(!options[key])return
+ stopMedia()
+ const token=nonce,video=key==='cam',tables=key==='tables',info=byId('feedback')
+ const labels=['leftTable','rightTable'].map(id=>byId(id).valueAsNumber)
+ if(tables&&(labels[0]===labels[1]||labels.some(n=>!Number.isInteger(n)||n<1||n>999))){info.textContent='Choose two different tables from 1 to 999.';return}
+ info.textContent='Waiting for device permission…'
+ try{
+  if(!video){audio=new AudioContext();await audio.resume()}
+  if(token!==nonce)return
+  const source=await navigator.mediaDevices.getUserMedia({video,audio:video?false:{autoGainControl:false,noiseSuppression:false}})
+  if(token!==nonce||!ops.open||!options[key]){source.getTracks().forEach(t=>t.stop());if(token===nonce)stopMedia();return}
+  stream=source;info.textContent=''
+  if(video){
+   const cam=byId('camera');cam.srcObject=stream;cam.muted=true
+   present(key,12000,'FAN CAM');cam.hidden=false;await cam.play();return
+  }
+  const analyser=audio.createAnalyser();audio.createMediaStreamSource(stream).connect(analyser)
+  const buf=new Float32Array(analyser.fftSize),scores=[0,0],samples=[0,0],start=performance.now()
+  present(key,tables?19000:12000,'MAKE SOME NOISE!')
+  const meter=byId('volume'),copy=byId('fanCopy')
+  meter.hidden=false
+  function tick(){
+   if(token!==nonce)return
+   analyser.getFloatTimeDomainData(buf)
+   const level=Math.max(0,Math.min(100,100+20*Math.log10(Math.sqrt(buf.reduce((sum,x)=>sum+x*x,0)/buf.length)+1e-6)*1.6))
+   meter.value=level
+   const t=(performance.now()-start)/1000,i=t<7?0:1,elapsed=t-i*7
+   if(!tables)copy.textContent='MAKE SOME NOISE!\n'+Math.round(level)+' / 100'
+   else if(t<14){
+    copy.textContent='TABLE '+labels[i]+'\n'+(elapsed<2?'GET READY':'CHEER!  '+Math.ceil(7-elapsed))
+    if(elapsed>=2){scores[i]+=level;samples[i]++}
+   }else{
+    const [l,r]=scores.map((v,j)=>Math.round(v/(samples[j]||1)))
+    meter.hidden=true;copy.textContent=samples.includes(0)?'TRY AGAIN':(l===r?'TIE GAME':'TABLE '+labels[l>r?0:1]+' WINS!')+'\n'+l+' – '+r
+    stream.getTracks().forEach(t=>t.stop());return
+   }
+   frame=requestAnimationFrame(tick)
+  }
+  tick()
+ }catch{
+  if(token!==nonce)return
+  stopMedia();info.textContent='Check the device connection and browser permissions for the '+(video?'camera.':'microphone.')
+  if(!ops.open)ops.showModal()
+ }
+}
+function showQR(ms=30000){
+ if(!options.predict&&!options.scorer)return
+ stopMedia()
+ const mode=options.predict?(options.scorer?'both':'score'):'player'
+ const img=byId('scan')
+ img.src=codes[mode];img.hidden=false
+ present('qr',ms,mode==='both'?'MAKE YOUR PICKS':mode==='score'?'PREDICT THE FINAL':'WHO SCORES NEXT?')
+}
+function refreshControls(){
+ document.querySelectorAll('[data-use]').forEach(el=>el.hidden=!options[el.dataset.use])
+ byId('showPicks').hidden=!options.predict&&!options.scorer
+ for(const el of byId('switches').querySelectorAll('input'))el.checked=options[el.value]
+ if(activeUse==='qr'||activeUse&&!options[activeUse])stopMedia()
+}
+function setupOps(){
+ for(const [key,name] of Object.entries(groups)){
+  const label=document.createElement('label'),el=document.createElement('input')
+  el.type='checkbox';el.value=key
+  el.onchange=()=>{
+   options[key]=el.checked
+   try{localStorage.setItem(settingsKey,JSON.stringify(options))}catch{byId('feedback').textContent='Changes apply until reload.'}
+   refreshControls()
+   if(!el.checked)clearArena()
+  }
+  label.append(el,name);byId('switches').append(label)
+ }
+ refreshControls()
+ window.addEventListener('storage',e=>{if(e.key===settingsKey&&e.newValue){Object.assign(options,JSON.parse(e.newValue));refreshControls();clearArena()}})
+ for(const [name,group,kind,title,mark] of [
+  ['D-Fence','crowd','DEFENSE','D-FENCE!','D'],['Noise','crowd','CHANT','MAKE SOME NOISE!','!'],['Rival','rival','RIVAL','NOT IN OUR HOUSE!','×'],['Joker','stars','STAR','THE JOKER','♠'],['Run','runs','WIN','UNSTOPPABLE','10–0'],['Clutch','runs','CHANT','CLUTCH MODE','♥'],['Victory','win','WIN','NUGGETS WIN!','★'],['20 up','big','OFFER','$9 • DRINK + APP','$9'],['Timeout','timeout','OFFER','$9 • DRINK + APP','$9']]){
+  const b=document.createElement('button');b.textContent=name
+  b.onclick=()=>{ops.close();stopMedia();clearArena();queue.push({title,group,kind,mark,tag:'OPERATOR PREVIEW • '+groups[group],sub:kind==='OFFER'?'7 PM through final buzzer • Dine-in • Beer 21+ • Plus tax':'Paradise Tavern • Denver Nuggets',ms:3600,expires:Date.now()+1000,preview:true});pump()}
+  byId('samples').append(b)
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')stopMedia()
+  if(!ops.open&&e.key.toLowerCase()==='o'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){stopMedia();ops.showModal()}
+ })
+ ops.addEventListener('close',()=>{if(!activeUse)stopMedia()})
+ window.addEventListener('pagehide',stopMedia)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMedia()})
+}
+function guestGame(){
+ document.body.classList.add('guest');byId('guest').hidden=false
+ const finalForm=byId('finishPick'),playerForm=byId('nextPick'),names=byId('names')
+ const allowScore=['both','score'].includes(playMode),allowPlayer=['both','player'].includes(playMode)
+ let e,key,picks={},last,phase,rows=[],available=false
+ function save(){try{localStorage.setItem(key,JSON.stringify(picks))}catch{}}
+ function display(){
+  finalForm.hidden=!allowScore;playerForm.hidden=!allowPlayer
+  const closed=phase==='final'
+  for(const el of finalForm.elements)el.disabled=closed||!!picks.score||!available
+  for(const el of playerForm.elements)el.disabled=phase!=='live'||!!picks.next||!last||!available||!names.options.length
+  byId('result').textContent=picks.score?'Your pick • '+picks.score.join(' – ')+(closed?' • '+(picks.score.join()===picks.actual.join()?'Exact match!':'Final '+picks.actual.join(' – ')):''):closed?'Game over':''
+  byId('outcome').textContent=picks.next?'Locked • '+picks.next.name:picks.outcome||(closed?'Game over':phase==='live'?'Waiting for the next available round':'Opens during live play')
+ }
+ finalForm.onsubmit=ev=>{
+  ev.preventDefault()
+  const score=['denPick','oppPick'].map(id=>byId(id).valueAsNumber)
+  if(score[0]===score[1]){byId('result').textContent='Pick a winning team.';return}
+  if(available&&!picks.score&&phase!=='final'){picks.score=score;save();display()}
+ }
+ playerForm.onsubmit=ev=>{
+  ev.preventDefault()
+  const p=rows.find(x=>x.id===names.value)
+  if(p&&available&&!picks.next&&phase==='live'&&last){picks.next={id:p.id,name:p.name,last:{id:last.id,sequenceNumber:last.sequenceNumber}};save();display()}
+ }
+ async function update(){
+  let delay=15000
+  try{
+   if(!e){
+    const events=(await get('schedule.json')).events
+    e=events.find(x=>Date.parse(x.date)>Date.now()-6*3600000)
+    if(!e)throw Error()
+    key='pt-picks-'+e.id
+    try{picks=JSON.parse(localStorage.getItem(key))||{}}catch{}
+   }
+   const g=await get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+encodeURIComponent(e.id))
+   const c=g.header.competitions[0],den=c.competitors.find(t=>t.team.abbreviation==='DEN'),opp=c.competitors.find(t=>t!==den)
+   phase=gamePhase(c.status);available=true
+   byId('otherLabel').textContent=opp.team.abbreviation
+   picks.actual=[Number(den.score),Number(opp.score)]
+   byId('match').textContent='DEN '+(phase==='pre'?' vs ':den.score+' – '+opp.score+' ')+opp.team.abbreviation+' • '+(phase==='pre'?day(e.date):c.status.type.shortDetail||phase)
+   rows=e.competitors.flatMap(t=>roster(g.boxscore||{},t)).sort((a,b)=>a.name.localeCompare(b.name))
+   if(names.dataset.ids!==rows.map(p=>p.id).join()){
+    const val=names.value;names.replaceChildren(...rows.map(p=>new Option(p.abbr+' • '+p.name,p.id)))
+    names.dataset.ids=rows.map(p=>p.id).join()
+    if(rows.some(p=>p.id===val))names.value=val
+   }
+   const plays=g.plays||[]
+   last=plays.at(-1)
+   if(picks.next){
+    const next=freshPlays(plays,picks.next.last).find(p=>p.scoringPlay&&p.scoreValue>0)
+    if(next||phase==='final'){
+     const id=next?.participants?.[0]?.athlete?.id
+     picks.outcome=!id?'Round closed • scorer unavailable':(id===picks.next.id?'You got it! ':'Next basket • ')+(rows.find(p=>p.id===id)?.name||next.text)
+     delete picks.next;save()
+    }
+   }
+   display();byId('guestStatus').textContent='Updated '+time(Date.now())+' MT'
+   if(phase==='final')return
+   delay=phase==='live'&&allowPlayer?6000:30000
+  }catch{available=false;display();byId('guestStatus').textContent='Waiting for game data • Retrying'}
+  setTimeout(update,delay)
+ }
+ update()
+}
+// Invite fans during the welcome card or halftime without interrupting live play.
+let lastInvite=0
+setInterval(()=>{
+ if(playMode||manual!=='auto'||ops.open||activeUse||document.hidden||!options.predict||Date.now()-lastInvite<150000)return
+ if(shown==='pre'&&preSlideIdx===2||shown==='half'&&halfCombo.hidden){
+  lastInvite=Date.now()
+  showQR(11500)
+ }
+},1000)
+
+const codes={"score": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNAQAAAAAzx8nEAAACFElEQVR4nO1YO27cMBB9IwmgOjon4F4koq8VQGvR1gI+ViTnItQNyI4CtHopZKfKbipRRXYKFnzFe+B8ODNC3LC5uIUAD+g/gaKIFNGhHuV8muXpKiLi8ivsyEGfT7CsploCDBn24roDXaUG3v38HJ3Bd3GQYjeuf0DRTXw1C/im3d5c96AfFhIuAOJRMkomoBzRxGWCBIDrETJeRZ5xtfUHYGoAk8hTZhngZqEkVwBJQrfdpMwyQkc1oKMaQ+m3Sxu67DJIwrL3aYsS3TNB538NOnAkqVa9GLWiY2qOkEGvVk3PQTuTbGgNVxzglJ4cNJmEvU8SWgObO0QLIJ5l7qYKaOJi1E+jxrQb100jAwxHksluOQOj1oNCdEULNdIZ2ACTsjsFJBeToBeDRvdEg/aA16iA+AS9Fm4ii/lEflN+LvQeXPchvQAfuoIUKP1cxLOg2YvrHvTO1MQFybLaflg1RHdEv1H/ojP6bWs1WiPPO3L93baEXbUzSbgYNJr+mGK+gMNWLdznMRzzp5ChJBpgexJ1SL8BA6D0sKFkkgAcU0VJMnSeAzomCR3zO+VrasPV1tByqhtcT/PLXlz3oI4cdIWE6JA+UHo1Ti5/wrZQY+gIywVJApC/3/iSQRKyNV4t8mfKH+h64oALpGT1ueg5ZGq7YH7RvU+IPfNPbdiWCBJaALr3AGBS9jlFHiu4B3TDfgOnMoU+SJCK/wAAAABJRU5ErkJggg==", "player": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNAQAAAAAzx8nEAAACKklEQVR4nO2YMW7cMBRE318FoDsqJ6CBnMOSq5woTQA5kiGXOUSOIsUX0XYpqSoUoN1JsXaaeOM04hbxVISmmMEnMdTQxBksu3MMvFH/CTWb2Y6DXTGbXY3lwcysy++wlQYeAgpSskiQ4lZaf6EOdsWsMT3Gw7XdArbbTOsM3j0v7r/9+Fl+mmD+upXWv1DtuOzmOzMrt9d6mSqU4FAn0xqSRdDxEjbuzW4BP8wdfoD9aSQ5baATIsEptkqVf/qSMtuIDZjWQB0LaaABu4SNYnJHL6U6tpMb/Eqy2Ga3oX4CmpCgCW6U5AZ/iWmIikKpolXCrwHIP43YoAGCBgq5MRYTVW4bpxS1imJavvi4X2q/fEgfN9F6dVMSXtIAwUldSOQ+Gzvw695p33GF17RYCX6MG2mdhRRbuYEmuKPvJx0pplOQZU/RKVW+C6mOQHWx3JCwCO7o15BqdeTPjdNPIJXXxOO+H1EJy+3c5b/aemnwXaDy/VNu1LnvlB3MK9bu172GebF0E+7qxAWmEZvgBt/hJMmNkZCqC5wNYG4jAeaO+a5s4PuGWi9Diq0SFJPGWExujJA/N3bgO5xO3aABaJV/Gs+tzffipiQsdXm4RqG7xKZojDyFVkUrsqfoc2ujmIAHfB/vjZtyK63XqM/1fEuzX+7KQm7YVutP/C6PD7jjewJwMKHMNp5bm19Zini4Tvhe+as0p0cEiwTwvTTQTvlT1N6e4N6oM/gFQRNu81yWuKgAAAAASUVORK5CYII=", "both": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNAQAAAAAzx8nEAAACH0lEQVR4nO2YMY7bMBRE318ZoFLRQZp09Emk5F5OxIUPkPukibS5CH2CUFVoQNak8AZI46Rascj+QgI4xR98zIw+ZeJOXR7uIfAK/SfQbGYP86dDy2zWTvurmVnclgZSHqQpN8lNWgJwDFIeVLYe1NVa/OVw6S2enTLYw4v1ulO75/f8Re3Pt+5P+9aQjTebP54vxpOPlWg0KtAk/7hvEh2gtQaNR7MP86XH8rVvn+Z4NttvTAPdKoNGwCkPt5NNnYKUjxR8DG71kdL5JZSOjQ2LpOX2KH0ekhv9QrGtc+MWXwWOgT4TChyhxjRyI3otQZKSVqD0FVLUR/S4byYm2wW+5ya12r9Qr7slaYHOx1BMp6QpD0mj39gpO5jfpfdvfnyZADD7cT3Q55fo9W+J9rkRnZfAx+CmCrmhJbjRR+i1QK8YsErx1THIjf4kN0KoYljF4Cad0i1Ae0Xc5hJ93r5WHwPQJKfcyK01aBAKEOjzkOglFapMI2n1p6SVI1p9DNunKJKUsEy4ZRj+lDRWkShu5Ygb/YJu1t16GjuYpfbJ77gMZ5far+c97tvbXGn7auRWjhQYdNNpjVsb1wOmHX7lenDjS/X6GzRII02abU+YP9Cky8Mct/+0HXGTFjQ9J0iFFP0NzSfRMSQ/eqVi51jpsn89WL+Hy+fZDnS+Ao1GBe8S37XDTRlaamgDsEzQlKF0/qTt9w17/QX3Ct2pX5qnhvqLQyCwAAAAAElFTkSuQmCC"}
 function render(e,g){
  snapshot=[e,g]
  const c=g?.header.competitions[0],s=c?.status,box=g?.boxscore||{}
@@ -444,17 +850,18 @@ async function poll(){
  const upcoming=games[games.indexOf(e)+1]
  next.textContent=upcoming?'Up next   •   '+upcoming.shortName+'   /   '+day(upcoming.date)+'   /   '+time(upcoming.date)+' MT':'Denver Nuggets'
  if(current!==e.id){current=e.id;lastGood='';lastView=null;render(e)}
- const until=Date.parse(e.date)-now
+ 
  const g=await get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+encodeURIComponent(e.id))
+ const until=Date.parse(g.header.competitions[0].date||e.date)-Date.now()
  const s=g.header.competitions[0].status.type
- checkPlay(e,g);render(e,g);lastView=[e,g];failures=0;lastGood=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})
+ render(e,g);checkPlay(e,g);byId("fanScore").textContent=contextLine;lastView=[e,g];failures=0;lastGood=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})
  feed.className=stale?'warn':'';feed.textContent=(stale?'Schedule delayed • ':'')+'Updated '+lastGood+' MT'
- delay=s.state==='in'?10000:s.state==='post'?300000:until<600000?15000:until>3600000?300000:60000
+ delay=gamePhase(g.header.competitions[0].status)==='half'?15000:s.state==='in'?3000:s.state==='post'?300000:until<=600000?10000:until>3600000?300000:60000
  if(s.completed&&!pin&&until < -4*3600000)finished=e.id
  }catch(err){
  feed.className='warn';feed.textContent='Feed unavailable • Retrying'+(lastGood?' • Last check '+lastGood+' MT':'')
  if(!games.length)board.textContent='Waiting for schedule'
- delay=Math.min(60000,5000*2**Math.min(4,failures++))
+ delay=Math.max(err.retry||0,Math.min(60000,5000*2**Math.min(4,failures++)))
  }finally{setTimeout(poll,delay)}
 }
 setInterval(()=>{if(lastView&&shown==="live")render(...lastView)},12000)
@@ -536,9 +943,10 @@ function renderPre(e,g){
  const restart=pre.dataset.running!=="yes"||pre.dataset.event!==e.id
  pre.dataset.running='yes'
  pre.dataset.event=e.id
- tip=Date.parse(e.date)
+ const start=c?.date||e.date
+ tip=Date.parse(start)
  phase=status&&status.name!=='STATUS_SCHEDULED'?status.description:''
- document.getElementById('tipInfo').textContent=[day(e.date),time(e.date)+' MT'].filter(Boolean).join('   •   ')
+ document.getElementById('tipInfo').textContent=[day(start),time(start)+' MT'].filter(Boolean).join('   •   ')
  for(const t of e.competitors){
   const home=t.homeAway==='home'
   const team=c?.competitors.find(x=>x.team.abbreviation===t.abbr)
@@ -564,8 +972,8 @@ setInterval(()=>{
  }
 },30000)
 setInterval(countdown,1000)
-setPhase('auto')
-poll()
+if(playMode)guestGame()
+else{setupOps();setPhase('auto');poll()}
 </script>
 </body>
 </html>
