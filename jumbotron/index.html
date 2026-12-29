@@ -200,7 +200,7 @@ body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:
 #camera:not([hidden])+#fanCopy{position:absolute;top:3%;left:3%;font-size:3vw}
 #stopFan{position:absolute;right:1%;top:1%}
 body.guest{overflow:auto;height:auto;font-size:16px}
-body.guest main,body.guest .dev-controls{display:none!important}
+body.guest main,body.guest .dev-controls,body.guest #ptEventOverlay,body.guest #liveLastPlay{display:none!important}
 #guest{max-width:560px;min-height:100dvh;margin:auto;padding:6vh 5%}
 #guest form{padding:16px;background:#ffffff0c;border-radius:14px;margin:14px 0}
 #guest button:disabled{opacity:.45}
@@ -504,7 +504,7 @@ function checkPlay(e,g){
  const rows=e.competitors.flatMap(t=>roster(g.boxscore||{},t))
  const q=Number(s.period),sec=seconds(s.displayClock),clutch=q>=4&&sec<=120&&Math.abs(diff)<=5
  const prior=previous?.id===e.id?previous:null
- contextLine='DEN '+den.score+' – '+other.score+' '+opp+'  •  '+(s.type.shortDetail||s.displayClock||phase)
+ contextLine=phase==='pre'||den.score==null||other.score==null?'DEN vs '+opp+'  •  '+day(c.date||e.date)+'  •  '+time(c.date||e.date)+' MT':'DEN '+den.score+' – '+other.score+' '+opp+'  •  '+(s.type.shortDetail||s.displayClock||phase)
  if(manual!=='auto'){previous=null;return}
  const reset=!prior||Date.now()-prior.at>35000||manual!=='auto'
  if(reset){
