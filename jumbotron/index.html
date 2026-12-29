@@ -290,18 +290,14 @@ body.guest main,body.guest .dev-controls,body.guest #ptEventOverlay,body.guest #
  <button onclick="setPhase('live')">LIVE</button>
  <button onclick="setPhase('half')">HALF</button>
  <button onclick="setPhase('final')">FINAL</button>
- <button onclick="triggerEvent('THREE_POINTER','DEN','#15 N. Jokic','Splash from deep — +3')">3PT</button>
- <button onclick="triggerEvent('DUNK','DEN','#50 A. Gordon','Rim-rattling throwdown!')">DUNK</button>
- <button onclick="triggerEvent('LEAD_CHANGE','DEN','NUGGETS TAKE LEAD','Momentum Shift')">LEAD</button>
- <button onclick="triggerEvent('FOUL_OUT','MIN','Foul Trouble','5th Personal Foul')">FOUL</button>
 <button onclick="ops.showModal()">OPS</button></nav><dialog id="ops">
  <button style="float:right" onclick="byId('ops').close()">Close ×</button>
  <small>PARADISE TAVERN / GAME OPS</small><h2>Run the room</h2>
  <p>Press O on this display to open. Settings stay in this browser. Camera and mic require a fresh start.</p>
+ <h3>Automatic game reactions</h3>
+ <p>Both teams’ plays drive the banners. Live games take priority over phase previews.</p>
+ <h3>Optional fan activities</h3>
  <div id="switches"></div>
- <h3>Preview on this screen</h3>
- <div id="samples"></div>
- <h3>Fan zone</h3>
  <p>Use with guest consent. Final picks also invite guests automatically before tip-off and at halftime. Local camera and mic only. Audio measures room energy on a relative scale. No recording or streaming.</p>
  <button data-use="cam" onclick="mediaStart('cam')">Show Fan Cam · 12s</button>
  <button data-use="meter" onclick="mediaStart('meter')">Measure noise · 12s</button>
@@ -311,7 +307,7 @@ body.guest main,body.guest .dev-controls,body.guest #ptEventOverlay,body.guest #
   <button onclick="mediaStart('tables')">Start cheer-off</button>
  </div>
  <button id="showPicks" onclick="showQR()">Show guest QR · 30s</button>
- <button onclick="stopMedia();clearArena()">Clear effects</button>
+ <button onclick="stopMedia()">Stop fan activity</button>
  <p id="feedback" role="status"></p>
 </dialog>
 <aside id="fan" hidden>
@@ -410,6 +406,7 @@ function triggerEvent(type,team,main,sub,player,ms=2400){
 }
 function setPhase(mode){
  if(!['auto','pre','live','half','final'].includes(mode))return
+ if(mode!=='auto'&&gamePhase(snapshot?.[1]?.header?.competitions?.[0]?.status)==='live')return
  manual=mode
  document.body.classList.toggle('preview',mode!=='auto')
  document.querySelectorAll('.dev-controls button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===mode)))
@@ -453,8 +450,8 @@ function spotlight(p){
  return p?'<strong>'+esc(p.abbr)+' · '+esc(p.name)+'</strong> &nbsp; '+p.pts+' PTS · '+p.reb+' REB · '+p.ast+' AST':'Awaiting box score'
 }
 const settingsKey='pt-arena-1'
-const groups={crowd:'Crowd prompts',rival:'Rival reactions',stars:'Player signatures & milestones',runs:'Runs & clutch moments',win:'Victory celebration',timeout:'Timeout combo',big:'20-point lead combo',cam:'Fan Cam',meter:'Noise meter',tables:'Table challenge',predict:'Predict final score',scorer:'Guess next scorer'}
-const options=Object.fromEntries(Object.keys(groups).map((k,i)=>[k,i<7]))
+const groups={cam:'Fan Cam',meter:'Noise meter',tables:'Table challenge',predict:'Predict final score',scorer:'Guess next scorer'}
+const options=Object.fromEntries(Object.keys(groups).map(k=>[k,false]))
 try{Object.assign(options,JSON.parse(localStorage.getItem(settingsKey)||'{}'))}catch{}
 let queue=[],busy=0,queueTimer,game,contextLine='',lastPromo=0
 function clearArena(){
@@ -462,17 +459,16 @@ function clearArena(){
  byId('ptEventOverlay').classList.remove('show')
 }
 function enqueue(group,title,sub,mark,priority=3,extra={}){
- if(group&&!options[group])return
  const item={group,title,sub,mark,priority,expires:Date.now()+8500,...extra}
  queue=queue.filter(x=>x.title!==title)
  queue.push(item)
 }
 function pump(){
  clearTimeout(queueTimer)
- if(activeUse){queue=[];return}
  if(!queue.length)return
+ if(activeUse)stopMedia()
  if(busy>Date.now()){queueTimer=setTimeout(pump,busy-Date.now()+5);return}
- queue=queue.filter(x=>x.expires>Date.now()&&(x.preview||!x.group||options[x.group]))
+ queue=queue.filter(x=>x.expires>Date.now())
  const x=queue.sort((a,b)=>b.priority-a.priority).shift()
  if(!x)return
  const ms=x.ms||2400
@@ -505,27 +501,31 @@ function checkPlay(e,g){
  const q=Number(s.period),sec=seconds(s.displayClock),clutch=q>=4&&sec<=120&&Math.abs(diff)<=5
  const prior=previous?.id===e.id?previous:null
  contextLine=phase==='pre'||den.score==null||other.score==null?'DEN vs '+opp+'  •  '+day(c.date||e.date)+'  •  '+time(c.date||e.date)+' MT':'DEN '+den.score+' – '+other.score+' '+opp+'  •  '+(s.type.shortDetail||s.displayClock||phase)
- if(manual!=='auto'){previous=null;return}
- const reset=!prior||Date.now()-prior.at>35000||manual!=='auto'
+
+ const reset=!prior||Date.now()-prior.at>35000
  if(reset){
   clearArena()
-  game={opp,seen:new Set(ps.map(p=>p.id)),once:new Set(),streak:new Map(),run:0,low:Math.min(diff,0),prompt:0,defense:false}
+  game={opp,seen:new Set(ps.map(p=>p.id)),once:new Set(),streak:new Map(),run:0,low:Math.min(diff,0),prompt:{},defense:false,rivalRun:0}
   lastPromo=0
  }
  const a=game
  previous={id:e.id,phase,rows,diff,lead:Math.sign(diff)||prior?.lead,last:ps.at(-1)||prior?.last,at:Date.now(),clutch,q}
- if(reset)return
- const fresh=freshPlays(ps,prior.last).filter(p=>p.id&&!a.seen.has(p.id))
+ if(reset){if(phase==='live'&&clutch){a.once.add('clutch'+q);enqueue('runs','CLUTCH MODE','Two minutes or less • Five points or closer','♥',8,{kind:'CHANT'});pump()}return}
+ const incoming=prior.last?freshPlays(ps,prior.last):ps
+ const fresh=incoming.filter(p=>p.id&&!a.seen.has(p.id))
  for(const p of fresh)a.seen.add(p.id)
  const once=(key,fn)=>{if(!a.once.has(key)){a.once.add(key);fn()}}
  const crowd=(title,mark,sub='LET’S GO DENVER!',force=false)=>{
-  if(!options.crowd||(!force&&Date.now()-a.prompt<30000))return
-  a.prompt=Date.now()
-  enqueue('crowd',title,sub,mark,force?6:1,{kind:mark==='D'?'DEFENSE':'CHANT',expires:Date.now()+2800})
+  const key=mark==='D'?'defense':'cheer'
+  if(!force&&Date.now()-(a.prompt[key]||0)<22000)return
+  a.prompt[key]=Date.now()
+  enqueue('crowd',title,sub,mark,force?6:3,{kind:mark==='D'?'DEFENSE':'CHANT',expires:Date.now()+(force?6200:3600)})
  }
- const rival=(title,sub,mark)=>enqueue('rival',title,sub,mark,4,{color:/^[a-f\d]{6}$/i.test(other.team.color)?'color-mix(in srgb,#'+other.team.color+' 55%,white)':'#ff907d',kind:'RIVAL'})
+ const rival=(title,sub,mark,priority=5)=>enqueue('rival',title,sub,mark,priority,{team:opp,color:/^[a-f\d]{6}$/i.test(other.team.color)?'color-mix(in srgb,#'+other.team.color+' 55%,white)':'#ff907d',kind:'RIVAL'})
  if(phase!==prior.phase){clearArena();a.defense=false}
  if(phase==='final'){
+  const miss=fresh.find(p=>p.team?.id===other.id&&/misses/i.test(p.text)&&p.period?.number>=4&&seconds(p.clock?.displayValue)<=1&&diff>0&&diff<Number(p.pointsAttempted))
+  if(miss)rival('BETTER LUCK NEXT TIME!',opp+' misses at the horn','×',13)
   if(prior.phase==='live'&&diff>0){
    const winner=[...fresh].reverse().find(p=>p.scoringPlay&&p.team?.id===den.id&&seconds(p.clock?.displayValue)===0&&margin(p)<=p.scoreValue)
    enqueue('win',winner?'AT THE BUZZER!':'NUGGETS WIN!',opp+' vs DEN • Celebrate at Paradise Tavern','★',12,{kind:'WIN',ms:5800})
@@ -539,10 +539,12 @@ function checkPlay(e,g){
   once('clutch'+q,()=>enqueue('runs','CLUTCH MODE','Two minutes or less • Five points or closer','♥',8,{kind:'CHANT'}))
   crowd('EVERYBODY UP!','↑','Bring it home, Denver!',true)
  }
- if(prior.phase!=='live'){a.run=0;pump();return}
- let lead=prior.lead,leadChanged=false,twenty=prior.diff<20&&diff>=20
+ if(prior.phase!=='live')a.run=0
+ let lead=prior.lead,leadChanged=false,timeoutPlay=null,twenty=prior.diff<20&&diff>=20
  for(const p of fresh){
-  const text=p.text||'',id=p.team?.id,us=id===den.id,them=id===other.id
+  const text=[p.text,p.type?.text].filter(Boolean).join(' '),id=p.team?.id,us=id===den.id,them=id===other.id
+  if(/time[ -]?out/i.test(text))timeoutPlay=p
+  else if(p.scoringPlay||p.shootingPlay||/turnover|rebound|jump ball/i.test(text))timeoutPlay=null
   const player=rows.find(r=>r.id===p.participants?.[0]?.athlete?.id)
   const made=p.scoringPlay&&Number(p.scoreValue)>0,pts=Number(p.scoreValue)
   const m=Number.isFinite(margin(p))?margin(p):diff
@@ -554,15 +556,20 @@ function checkPlay(e,g){
    a.low=Math.min(a.low,m)
    if(!m)enqueue('runs','TIE GAME','Feel the heartbeat','♥',6,{kind:'CHANT'})
    if(us){
-    const before=a.run;a.run+=pts
+    a.rivalRun=0;const before=a.run;a.run+=pts
     const n=[15,10,6].find(n=>a.run>=n&&before<n)
     if(n)enqueue('runs',n===15?'MILE HIGH MAGIC':n===10?'UNSTOPPABLE':'HEATING UP',a.run+'–0 DENVER RUN • CLAP YOUR HANDS!',a.run+'–0',7,{kind:n===15?'WIN':'CHANT',ms:n===15?5000:2800})
-   }else if(them)a.run=0
+   }else if(them){
+    a.run=0
+    const before=a.rivalRun;a.rivalRun+=pts
+    if(before<6&&a.rivalRun>=6)rival('MAKE SOME NOISE!',opp+' on a '+a.rivalRun+'–0 run • Let’s go Denver!','!',7)
+   }
    const dunk=/dunk/i.test(text)
-   const signature=us&&options.stars&&player&&(/joki[cć]/i.test(player.name)?['THE JOKER','♠']:/murray/i.test(player.name)?['BLUE ARROW','➶']:/gordon/i.test(player.name)&&dunk?['GORDON AIRLINES','✈']:null)
+   const signature=us&&(/joki[cć]/i.test(player?.name||p.text?.split(' makes ')[0])?['THE JOKER','♠']:/murray/i.test(player?.name)?['BLUE ARROW','➶']:/gordon/i.test(player?.name)&&dunk?['GORDON AIRLINES','✈']:null)
    if(us&&seconds(p.clock?.displayValue)===0)enqueue('runs','BEAT THE BUZZER!',player?.name||'Denver Nuggets','★',10,{kind:'WIN',ms:5000})
-   else if(signature&&(dunk||pts===3))enqueue('stars',signature[0],player.name+' • '+(dunk?'Throwdown +2':'From deep +3'),signature[1],5,{player,kind:'STAR'})
-   else if((us||them)&&(pts===3||dunk))enqueue('',player?.name||(us?'Denver':opp),dunk?'Rim-rattling throwdown!':'Splash from deep — +3',null,4,{team:us?'DEN':opp,kind:dunk?'DUNK':'THREE_POINTER',player})
+   else if(signature&&(dunk||pts===3||signature[0]==='THE JOKER'&&pts===2))enqueue('stars',signature[0],(player?.name||'Nikola Jokić')+' • '+(dunk?'Throwdown +2':pts===3?'From deep +3':'Bucket +2'),signature[1],5,{player,kind:'STAR'})
+   else if(them&&(pts===3||dunk))rival(dunk?'ANSWER BACK!':'LET’S GET IT BACK!',(player?.name||opp)+(dunk?' • Dunk +2':' • Three-pointer +3'),dunk?'+2':'+3',3)
+   else if(us&&(pts===3||dunk))enqueue('',player?.name||(us?'Denver':opp),dunk?'Rim-rattling throwdown!':'Splash from deep — +3',null,4,{team:us?'DEN':opp,kind:dunk?'DUNK':'THREE_POINTER',player})
   }
   if(us&&player&&p.shootingPlay&&!/free throw/i.test(text)){
    const count=made?(a.streak.get(player.id)||0)+1:0
@@ -573,22 +580,23 @@ function checkPlay(e,g){
    if(/misses.*free throw/i.test(text))rival('THANK YOU!',opp+' missed free throw','×')
    else if(/\bblocks\b/i.test(text))rival('NOT IN OUR HOUSE!','Denver block','✋')
    else if(/air ?ball/i.test(text))rival('AIRRRRRBALL!',opp+' misses','○')
-   else if(/traveling/i.test(text))rival('PACK YOUR BAGS!',opp+' traveling','✈')
-   else if(/turnover/i.test(text))rival('WE’LL TAKE THAT!',opp+' turnover','↺')
-   else if(/timeout/i.test(text)&&a.run>=6)rival('FEELING THE HEAT?',opp+' timeout • '+a.run+'–0 run','!')
+   else if(/travell?ing/i.test(text))rival('PACK YOUR BAGS!',opp+' traveling','✈')
+   else if(/turnover|offensive foul/i.test(text))rival('WE’LL TAKE THAT!',opp+' turnover','↺')
+   else if(/time[ -]?out/i.test(text)&&a.run>=6)rival('FEELING THE HEAT?',opp+' timeout • '+a.run+'–0 run','!')
    else if(/misses/i.test(text)&&q>=4&&seconds(p.clock?.displayValue)<=1&&m>0&&m<Number(p.pointsAttempted))rival('BETTER LUCK NEXT TIME!',opp+' misses at the horn','×')
   }
  }
  previous.lead=Math.sign(diff)||lead
  if(diff&&(prior.lead?prior.lead!==Math.sign(diff):leadChanged)){
   const us=diff>0
-  enqueue('',us?'NUGGETS TAKE THE LEAD':opp+' TAKE THE LEAD',us?'Mile High Energy!':'Momentum shift','↑',6,{team:us?'DEN':opp,kind:'LEAD_CHANGE'})
+  if(us)enqueue('','NUGGETS TAKE THE LEAD','Mile High Energy!','↑',6,{team:'DEN',kind:'LEAD_CHANGE'})
+  else rival('MAKE SOME NOISE!',opp+' take the lead • Let’s go Denver!','↑',7)
  }
  for(const p of rows){
   const old=prior.rows.find(r=>r.id===p.id)
   if(!old)continue
   if(p.pf>=5&&p.pf>old.pf)once(p.id+'f'+p.pf,()=>{
-   if(p.pf>=6&&p.abbr!== 'DEN'&&options.rival)rival('BYE BYE!',p.name+' • Fouled out','6')
+   if(p.pf>=6&&p.abbr!== 'DEN')rival('BYE BYE!',p.name+' • Fouled out','6')
    else enqueue('',p.name,p.pf>=6?'Fouled out':'5th personal foul','!',6,{kind:'FOUL_OUT',team:p.abbr,player:p})
   })
   if(p.abbr!=='DEN')continue
@@ -598,22 +606,30 @@ function checkPlay(e,g){
   if(level)once(p.id+'p'+level,()=>enqueue('stars',p.name,p.pts+' POINTS • MILE HIGH',String(level),9,{player:p,ms:5000,kind:'STAR'}))
  }
  const last=fresh.at(-1),text=last?.text||'',ft=text.match(/free throw (\d+) of (\d+)/i)
- const timeout=/timeout/i.test(text)
- const defense=[other.id,opp].includes(g.situation?.possession??c.situation?.possession)||last?.team?.id===other.id&&/offensive rebound|defensive rebound/i.test(text)||last?.team?.id===den.id&&/steals/i.test(text)
- if(ft&&+ft[1]<+ft[2])crowd(last.team?.id===den.id?'SILENCE PLEASE':'LOUDER!',last.team?.id===den.id?'…':'!','At the line • '+(last.team?.id===den.id?'Denver':opp))
- else if(defense&&!a.defense&&!timeout)crowd(clutch&&diff>0?'ONE MORE STOP!':'D-FENCE!','D',opp+' possession • Bring the noise!')
- else if(timeout&&clutch)crowd('MAKE SOME NOISE!','!')
- else if(last&&a.run>=6&&/timeout/i.test(text))crowd('CLAP YOUR HANDS!','👏')
- if(last||defense)a.defense=!!defense
+ const timeout=!!timeoutPlay
+ const ball=g.situation?.possession??c.situation?.possession
+ const defense=ball!=null?[other.id,opp].includes(String(ball?.id??ball)):
+  (last?.team?.id===other.id&&/rebound/i.test(text))||
+  (last?.team?.id===den.id&&/steals|turnover/i.test(text))
+ if(timeout){
+  const who=timeoutPlay.team?.id===other.id?opp:timeoutPlay.team?.id===den.id?'DEN':'Game'
+  if(clutch)crowd('MAKE SOME NOISE!','!',who+' timeout • Bring it home!',true)
+  else if(!(who===opp&&a.run>=6))enqueue('crowd',who+' TIMEOUT',a.run>=6?'CLAP YOUR HANDS!':'MAKE SOME NOISE!','!',6,{kind:'CHANT',ms:1900})
+ }else if(ft&&+ft[1]<+ft[2]&&last.team?.id){
+  if(last.team.id===other.id)crowd('MAKE SOME NOISE!','!',opp+' at the line • LOUDER!',true)
+  else if(last.team.id===den.id)crowd('SILENCE PLEASE','…','Denver at the line')
+ }else if(defense&&!a.defense)crowd(clutch&&diff>0?'ONE MORE STOP!':'D-FENCE!','D',opp+' possession • Bring the noise!')
+ if(last||ball!=null)a.defense=!!defense&&!timeout
+ if(!defense&&last)queue=queue.filter(x=>x.kind!=='DEFENSE')
  if(twenty){twenty=!a.once.has('20');once('20',()=>enqueue('runs','20-POINT LEAD','Denver in control','+20',9,{kind:'WIN',ms:3200}))}
- const promo=twenty&&options.big&&!a.once.has('big')?'big':timeout&&options.timeout&&!clutch?'timeout':''
+ const promo=twenty?'big':timeout&&!clutch?'timeout':''
  const hour=Number(fmt(Date.now(),{hour:'numeric',hourCycle:'h23'}))
  if(promo&&hour>=19&&(promo==='big'||Date.now()-lastPromo>180000)){
-  if(promo==='big')a.once.add('big')
+  
   lastPromo=Date.now()
   enqueue(promo,'$9 • DRINK + APP','Dine-in only • Beer 21+ • Plus tax • Ends at final buzzer','$9',promo==='big'?8:5,{kind:'OFFER',ms:4500,expires:Date.now()+6500})
  }
- if(last&&!timeout){
+ if(last&&!timeout&&(last.scoringPlay||last.shootingPlay||/rebound|turnover|jump ball/i.test(text))){
   queue=queue.filter(x=>x.group!=='timeout')
   if(byId('ptEventOverlay').dataset.event==='OFFER'&&byId('ptEventTag').textContent.startsWith('TIMEOUT')){byId('ptEventOverlay').classList.remove('show');busy=0}
  }
@@ -705,18 +721,12 @@ function setupOps(){
    options[key]=el.checked
    try{localStorage.setItem(settingsKey,JSON.stringify(options))}catch{byId('feedback').textContent='Changes apply until reload.'}
    refreshControls()
-   if(!el.checked)clearArena()
+
   }
   label.append(el,name);byId('switches').append(label)
  }
  refreshControls()
- window.addEventListener('storage',e=>{if(e.key===settingsKey&&e.newValue){Object.assign(options,JSON.parse(e.newValue));refreshControls();clearArena()}})
- for(const [name,group,kind,title,mark] of [
-  ['D-Fence','crowd','DEFENSE','D-FENCE!','D'],['Noise','crowd','CHANT','MAKE SOME NOISE!','!'],['Rival','rival','RIVAL','NOT IN OUR HOUSE!','×'],['Joker','stars','STAR','THE JOKER','♠'],['Run','runs','WIN','UNSTOPPABLE','10–0'],['Clutch','runs','CHANT','CLUTCH MODE','♥'],['Victory','win','WIN','NUGGETS WIN!','★'],['20 up','big','OFFER','$9 • DRINK + APP','$9'],['Timeout','timeout','OFFER','$9 • DRINK + APP','$9']]){
-  const b=document.createElement('button');b.textContent=name
-  b.onclick=()=>{ops.close();stopMedia();clearArena();queue.push({title,group,kind,mark,tag:'OPERATOR PREVIEW • '+groups[group],sub:kind==='OFFER'?'7 PM through final buzzer • Dine-in • Beer 21+ • Plus tax':'Paradise Tavern • Denver Nuggets',ms:3600,expires:Date.now()+1000,preview:true});pump()}
-  byId('samples').append(b)
- }
+ window.addEventListener('storage',e=>{if(e.key===settingsKey&&e.newValue){Object.assign(options,JSON.parse(e.newValue));refreshControls()}})
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape')stopMedia()
   if(!ops.open&&e.key.toLowerCase()==='o'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){stopMedia();ops.showModal()}
@@ -804,7 +814,10 @@ const codes={"score": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNAQA
 function render(e,g){
  snapshot=[e,g]
  const c=g?.header.competitions[0],s=c?.status,box=g?.boxscore||{}
- const actual=gamePhase(s),mode=manual==='auto'?actual:manual
+ const actual=gamePhase(s)
+ if(actual==='live'&&manual!=='auto'){setPhase('auto');return}
+ document.querySelectorAll('.dev-controls button[onclick^="setPhase"]').forEach(b=>b.disabled=actual==='live'&&b.textContent!=='AUTO')
+ const mode=manual==='auto'?actual:manual
  switchView(mode)
  if(mode==='pre'){renderPre(e,g);return}
  const teams=['away','home'].map(side=>e.competitors.find(t=>t.homeAway===side))
