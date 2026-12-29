@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nuggets Game Center | Paradise Tavern</title>
+<title>Nuggets GAME WATCH EXPERIENCE | Paradise Tavern</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 50% 0,#193f62,transparent 65%),#061326;color:#f5f9ff;font:700 1.5vw Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -87,7 +87,7 @@ footer{border-top:3px solid #ffca42;padding-top:1.5vh}
 .dev-controls button{background:#132c52;color:#fff;border:1px solid #fec524;border-radius:6px;padding:4px .45vw;font-size:min(1.1vw,14px);cursor:pointer}
 .dev-controls button[aria-pressed=true]{color:#061326;background:#fec524}
 body:not(.kiosk) header>button{align-self:flex-end;padding:.25em .7em;font-size:1vw}
-body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:1vw}
+body.preview header .nuggets-word::after{content:" • PREVIEW";color:#ff956e;font-size:1vw}
 /* Game-night photography */
 #preSlide0,#preSlide2{isolation:isolate;overflow:hidden;background:#071c35;padding:3.2vw;align-items:flex-start}
 #preSlide0::before,#preSlide2::before,#preSlide0::after,#preSlide2::after{content:"";position:absolute;inset:0;z-index:-2}
@@ -159,8 +159,8 @@ body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:
 .pt-event-main{font-size:3.75vw;line-height:1.04;font-style:italic;letter-spacing:-.035em;margin:1.7vh 0 .8vh;text-transform:uppercase}
 .pt-event-sub{font-size:1.85vw;color:white}
 .event-mark{position:absolute;right:5%;font-weight:1000;font-size:11vw;letter-spacing:-.09em;color:white;transform:skew(-10deg);text-shadow:0 1vh 2vh #00122a88}
-#eventFace{position:absolute;right:-6%;bottom:0;width:41%;max-height:96%;object-fit:contain;object-position:bottom;filter:drop-shadow(-.6vw 0 1vw #03153291)}
-#eventFace:not([hidden])+.event-mark{font-size:4vw;bottom:4%;right:3%;background:var(--accent);padding:0 1vw;color:#041328;text-shadow:none}
+.event-face{position:absolute;right:-6%;bottom:0;width:41%;max-height:96%;object-fit:contain;object-position:bottom;filter:drop-shadow(-.6vw 0 1vw #03153291)}
+.event-face:not([hidden])+.event-mark{font-size:4vw;bottom:4%;right:3%;background:var(--accent);padding:0 1vw;color:#041328;text-shadow:none}
 .show .pt-event-main{animation:enter .34s cubic-bezier(.16,1,.3,1)}
 .show .event-mark{animation:pop .42s ease-out}
 .show .pt-event-banner::after{animation:sweep .38s ease-out}
@@ -172,8 +172,8 @@ body.preview header .gold::after{content:" • PREVIEW";color:#ff956e;font-size:
 @keyframes slam{from{transform:translateY(-8vh)}70%{transform:translateY(1vh)}}
 @keyframes warning{from{transform:translateX(-2vw)}50%{transform:translateX(1vw)}}
 @media(prefers-reduced-motion:reduce){.show *,.show *::after{animation:none!important}}
-#eventScore{position:relative;color:#fff;margin-top:1.8vh;font-size:1.45vw;letter-spacing:.04em;border-top:1px solid #ffffff55;padding-top:1vh}
-#eventScore:empty{display:none}
+.event-score{position:relative;color:#fff;margin-top:1.8vh;font-size:1.45vw;letter-spacing:.04em;border-top:1px solid #ffffff55;padding-top:1vh}
+.event-score:empty{display:none}
 #view-live{background-position:center 52%}
 #view-live::before{background:linear-gradient(120deg,#042c6c77,transparent 50%,#ff67252b),linear-gradient(0deg,#03112bed,transparent 80%)}
 .live-grid .card:not(.center-score){background:linear-gradient(115deg,#071930f5,#03132bdc)}
@@ -220,10 +220,35 @@ body.guest main,body.guest .dev-controls,body.guest #ptEventOverlay,body.guest #
 @keyframes rattle{to{transform:translateX(8px) skew(-18deg)}}
 @keyframes shoot{from{transform:translate(-35vw,14vh) rotate(-150deg);opacity:0}}
 }
+header{border-image:linear-gradient(90deg,#fec524 0 25%,#8b2131 25% 31%,#1d428a 31% 100%) 1}
+header .side{gap:1.35vw}
+header .side img{margin:0;object-fit:contain}
+.nuggets-word{font:1000 italic min(3vw,5.5vh)/1 Arial,sans-serif;color:#fec524;letter-spacing:-.04em;text-shadow:.07em .07em #1d428a}
+.watch-title{display:grid;gap:.15vh;overflow:hidden;padding-left:1.2vw;border-left:.28vw solid #fec524;letter-spacing:.075em;font:italic 1000 min(1.8vw,2.64vh)/1 Arial,sans-serif}
+.watch-title span{width:fit-content;display:block;padding-right:.18em}
+.watch-title span:nth-child(2){color:#fec524}
+.watch-title span:last-child{background:#1d428a;color:#fff;padding:0 .35em;border-right:.35em solid #fec524}
+@media(prefers-reduced-motion:no-preference){
+ .watch-title span{animation:watch-in .76s cubic-bezier(.17,.75,.2,1) backwards}
+ .watch-title span:nth-child(2){animation-delay:.17s}
+ .watch-title span:nth-child(3){animation-delay:.34s}
+ @keyframes watch-in{from{transform:translateX(-110%);opacity:0}to{transform:translateX(0);opacity:1}}
+}
+#ops{width:min(800px,96vw);padding:20px}
+#ops h3{font-size:15px;letter-spacing:.04em;margin:13px 0 5px;color:#fec524}
+#ops p{margin:5px 0}
+.test-row{display:flex;flex-wrap:wrap;gap:5px}
+#ops .test-row button{margin:0;padding:8px 11px;font-size:14px}
+#ops .test-row button:focus-visible{outline:3px solid #fec524}
+#ops .test-row button::before{content:'▶';font-size:10px;color:#fec524;margin-right:6px}
+#ops .test-row button:hover::before{color:#041630}
+#ops .pt-event-overlay{background:#020d21e8;pointer-events:auto;cursor:pointer}
+#ops .pt-event-overlay:not(.show){display:none}
+#ops .pt-event-overlay.show::after{content:"TEST ONLY   /   TAP TO RETURN";position:absolute;bottom:7vh;letter-spacing:.14em;font-size:clamp(12px,1.2vw,20px);color:#fec524}
 </style>
 <body>
 <main>
-<header><div class="side"><img src="assets/venue-logo.png" alt="Paradise Tavern">Nuggets &nbsp; <span class="gold">Game Center</span></div><button onclick="document.documentElement.requestFullscreen()">Full screen</button></header>
+<header><div class="side"><img src="assets/venue-logo.png" alt="Paradise Tavern"><span class="nuggets-word">Nuggets</span><span class="watch-title" aria-label="Game Watch Experience"><span>GAME</span> <span>WATCH</span> <span>EXPERIENCE</span></span></div><button onclick="document.documentElement.requestFullscreen()">Full screen</button></header>
 <!-- 1. PRE-GAME CONTINUOUS FEED -->
 <section class="main" id="view-pre">
  <div class="pre-feed-stage">
@@ -278,10 +303,10 @@ body.guest main,body.guest .dev-controls,body.guest #ptEventOverlay,body.guest #
 </main>
 <div id="ptEventOverlay" class="pt-event-overlay" role="status">
  <div id="ptEventBanner" class="pt-event-banner">
-  <img id="eventFace" hidden alt=""><span class="event-mark" id="eventMark"></span>
+  <img id="eventFace" class="event-face" hidden alt=""><span class="event-mark" id="eventMark"></span>
   <div id="ptEventTag" class="pt-event-tag"></div>
   <div id="ptEventMain" class="pt-event-main"></div>
-  <div id="ptEventSub" class="pt-event-sub"></div><div id="eventScore"></div>
+  <div id="ptEventSub" class="pt-event-sub"></div><div id="eventScore" class="event-score"></div>
  </div>
 </div>
 <nav class="dev-controls" aria-label="Operator previews">
@@ -294,8 +319,8 @@ body.guest main,body.guest .dev-controls,body.guest #ptEventOverlay,body.guest #
  <button style="float:right" onclick="byId('ops').close()">Close ×</button>
  <small>PARADISE TAVERN / GAME OPS</small><h2>Run the room</h2>
  <p>Press O on this display to open. Settings stay in this browser. Camera and mic require a fresh start.</p>
- <h3>Automatic game reactions</h3>
- <p>Both teams’ plays drive the banners. Live games take priority over phase previews.</p>
+ <p>Test a banner on this screen. Live reactions continue automatically. Tap the banner to return.</p>
+ <div id="tests"></div>
  <h3>Optional fan activities</h3>
  <div id="switches"></div>
  <p>Use with guest consent. Final picks also invite guests automatically before tip-off and at halftime. Local camera and mic only. Audio measures room energy on a relative scale. No recording or streaming.</p>
@@ -373,12 +398,15 @@ function photoStyle(el,key,i){
  el.style.setProperty(key,'url("'+backgrounds[i][0]+'")')
 }
 function comboBackground(el){photoStyle(el,'--bar',1+(barIndex++%2))}
-function triggerEvent(type,team,main,sub,player,ms=2400){
- const banner=byId('ptEventBanner'),face=byId('eventFace')
- const overlay=byId('ptEventOverlay')
+function rivalColor(team){
+ return /^[a-f\d]{6}$/i.test(team?.color)?'color-mix(in srgb,#'+team.color+' 55%,white)':'#ff907d'
+}
+function paintEvent(x,overlay,opp){
+ const {kind:type='ARENA',team='DEN',title:main,sub,player}=x
+ const banner=overlay.querySelector('.pt-event-banner'),face=overlay.querySelector('.event-face')
  overlay.classList.remove('show')
  overlay.dataset.event=type
- byId('eventMark').textContent=({THREE_POINTER:'+3',DUNK:'+2',LEAD_CHANGE:'↑',FOUL_OUT:'!'})[type]||team
+ overlay.querySelector('.event-mark').textContent=({THREE_POINTER:'+3',DUNK:'+2',LEAD_CHANGE:'↑',FOUL_OUT:'!'})[type]||team
  photoStyle(banner,'--shot',Math.floor(Math.random()*3))
  face.hidden=true
  face.onload=null
@@ -393,16 +421,23 @@ function triggerEvent(type,team,main,sub,player,ms=2400){
   LEAD_CHANGE:['LEAD CHANGE','#2ecc71'],FOUL_OUT:['FOUL TROUBLE ALERT','#d9383a']
  })[type]||[type,'#fec524']
  banner.style.borderColor=color
- const tag=byId('ptEventTag')
+ const tag=overlay.querySelector('.pt-event-tag')
  tag.textContent=team+' • '+label
  tag.style.color=type==='FOUL_OUT'?'#ff8383':color
- byId('ptEventMain').textContent=main
- byId('ptEventSub').textContent=sub
+ overlay.querySelector('.pt-event-main').textContent=main
+ overlay.querySelector('.pt-event-sub').textContent=sub
  banner.style.setProperty('--accent',color)
- byId('eventScore').textContent=''
+ const accent=x.color||({rival:'#ff846a',stars:'#ffce38',runs:'#53e8d1',win:'#ffce38',crowd:'#79dfff',timeout:'#ffca35',big:'#ffca35'})[x.group]
+ const b=banner
+ if(accent){b.style.setProperty('--accent',accent);b.style.borderColor=tag.style.color=accent}
+ if(x.group)tag.textContent=x.tag||({rival:'DEN vs '+opp,stars:'MILE HIGH • PLAYER SPOTLIGHT',runs:'DENVER • MOMENTUM',win:'FINAL • PARADISE TAVERN',crowd:'PARADISE TAVERN • FAN ZONE',timeout:'TIMEOUT • GAME-TIME COMBO',big:'20 UP • GAME-TIME COMBO'})[x.group]
+ if(x.mark)overlay.querySelector('.event-mark').textContent=x.mark
+ overlay.querySelector('.event-score').textContent=contextLine
+ if(overlay!==byId('ptEventOverlay')){
+  tag.textContent='TEST • '+tag.textContent
+  overlay.querySelector('.event-score').textContent='Preview only • Paradise Tavern'
+ }
  overlay.classList.add('show')
- clearTimeout(overlayTimer)
- overlayTimer=setTimeout(()=>overlay.classList.remove('show'),ms)
 }
 function setPhase(mode){
  if(!['auto','pre','live','half','final'].includes(mode))return
@@ -421,6 +456,8 @@ function switchView(mode){
  halfCombo.hidden=true
  if(mode!=='pre')hidePre()
  shown=mode
+ const title=document.querySelector('.watch-title')
+ if(title){title.style.display='none';void title.offsetWidth;title.style.display=''}
  if(['live','half','final'].includes(mode)){livePhoto=1+Math.floor(Math.random()*2);photoStyle(byId('view-'+mode),'--crowd',livePhoto)}
  document.querySelectorAll('[id^="view-"]').forEach(el=>el.classList.toggle('active',el.id==='view-'+mode))
  board.hidden=!!mode
@@ -472,13 +509,9 @@ function pump(){
  const x=queue.sort((a,b)=>b.priority-a.priority).shift()
  if(!x)return
  const ms=x.ms||2400
- triggerEvent(x.kind||'ARENA',x.team||'DEN',x.title,x.sub,x.player,ms)
- const color=x.color||({rival:'#ff846a',stars:'#ffce38',runs:'#53e8d1',win:'#ffce38',crowd:'#79dfff',timeout:'#ffca35',big:'#ffca35'})[x.group]
- const b=byId('ptEventBanner'),tag=byId('ptEventTag')
- if(color){b.style.setProperty('--accent',color);b.style.borderColor=tag.style.color=color}
- if(x.group)tag.textContent=x.tag||({rival:'DEN vs '+game?.opp,stars:'MILE HIGH • PLAYER SPOTLIGHT',runs:'DENVER • MOMENTUM',win:'FINAL • PARADISE TAVERN',crowd:'PARADISE TAVERN • FAN ZONE',timeout:'TIMEOUT • GAME-TIME COMBO',big:'20 UP • GAME-TIME COMBO'})[x.group]
- if(x.mark)byId('eventMark').textContent=x.mark
- byId('eventScore').textContent=contextLine
+ paintEvent(x,byId('ptEventOverlay'),game?.opp)
+ clearTimeout(overlayTimer)
+ overlayTimer=setTimeout(()=>byId('ptEventOverlay').classList.remove('show'),ms)
  busy=Date.now()+ms+260
  queueTimer=setTimeout(pump,ms+270)
 }
@@ -521,7 +554,7 @@ function checkPlay(e,g){
   a.prompt[key]=Date.now()
   enqueue('crowd',title,sub,mark,force?6:3,{kind:mark==='D'?'DEFENSE':'CHANT',expires:Date.now()+(force?6200:3600)})
  }
- const rival=(title,sub,mark,priority=5)=>enqueue('rival',title,sub,mark,priority,{team:opp,color:/^[a-f\d]{6}$/i.test(other.team.color)?'color-mix(in srgb,#'+other.team.color+' 55%,white)':'#ff907d',kind:'RIVAL'})
+ const rival=(title,sub,mark,priority=5)=>enqueue('rival',title,sub,mark,priority,{team:opp,color:rivalColor(other.team),kind:'RIVAL'})
  if(phase!==prior.phase){clearArena();a.defense=false}
  if(phase==='final'){
   const miss=fresh.find(p=>p.team?.id===other.id&&/misses/i.test(p.text)&&p.period?.number>=4&&seconds(p.clock?.displayValue)<=1&&diff>0&&diff<Number(p.pointsAttempted))
@@ -713,7 +746,85 @@ function refreshControls(){
  for(const el of byId('switches').querySelectorAll('input'))el.checked=options[el.value]
  if(activeUse==='qr'||activeUse&&!options[activeUse])stopMedia()
 }
+function setupTests(){
+ const preview=byId('ptEventOverlay').cloneNode(true)
+ for(const el of [preview,...preview.querySelectorAll('[id]')])el.removeAttribute('id')
+ preview.classList.remove('show')
+ preview.setAttribute('aria-label','Test animation')
+ ops.append(preview)
+ let timer
+ function endTest(){
+  clearTimeout(timer)
+  preview.classList.remove('show')
+ }
+ preview.onclick=endTest
+ ops.addEventListener('close',endTest)
+ ops.addEventListener('cancel',e=>{if(preview.classList.contains('show')){e.preventDefault();endTest()}})
+ const rows=[
+  ['Denver • player highlights',[
+   ['3PT','THREE_POINTER','#15 N. Jokić','Splash from deep — +3'],
+   ['Dunk','DUNK','#50 A. Gordon','Rim-rattling throwdown!'],
+   ['Lead','LEAD_CHANGE','NUGGETS TAKE THE LEAD','Mile High Energy!'],
+   ['Foul','FOUL_OUT','FOUL TROUBLE','5th personal foul'],
+   ['Joker','STAR','THE JOKER','Nikola Jokić • Bucket +2','♠','stars'],
+   ['Blue Arrow','STAR','BLUE ARROW','Jamal Murray • From deep +3','➶','stars'],
+   ['Gordon Airlines','STAR','GORDON AIRLINES','Aaron Gordon • Throwdown +2','✈','stars'],
+   ['On fire','STAR','ON FIRE!','Three straight makes','3','stars'],
+   ['Double-double','WIN','DOUBLE TROUBLE','20 PTS / 10 REB','★','stars'],
+   ['Triple-double','WIN','TRIPLE-DOUBLE','24 PTS / 10 REB / 12 AST','★','stars'],
+   ['Milestone','STAR','NIKOLA JOKIĆ','40 POINTS • MILE HIGH','40','stars']
+  ]],
+  ['Crowd & game moments',[
+   ['D-Fence','DEFENSE','D-FENCE!','{opp} possession • Bring the noise!','D','crowd'],
+   ['Noise','CHANT','MAKE SOME NOISE!','{opp} at the line • LOUDER!','!','crowd'],
+   ['Run','CHANT','HEATING UP','6–0 Denver run • Clap your hands!','6–0','runs'],
+   ['10–0','CHANT','UNSTOPPABLE','10–0 Denver run','10–0','runs'],
+   ['15–0','WIN','MILE HIGH MAGIC','15–0 Denver run','15–0','runs'],
+   ['Clutch','CHANT','CLUTCH MODE','Two minutes or less • Five points or closer','♥','runs'],
+   ['Overtime','ARENA','OVERTIME','Bonus basketball • Denver vs {opp}','OT','runs'],
+   ['Buzzer','WIN','BEAT THE BUZZER!','Denver Nuggets','★','runs'],
+   ['Victory','WIN','NUGGETS WIN!','{opp} vs DEN • Celebrate at Paradise Tavern','★','win'],
+   ['20 Up','WIN','20-POINT LEAD','Denver in control','+20','runs'],
+   ['Timeout','CHANT','DEN TIMEOUT','MAKE SOME NOISE!','!','crowd'],
+   ['20 Up combo','OFFER','$9 • DRINK + APP','Dine-in only • Beer 21+ • Plus tax • Ends at final buzzer','$9','big'],
+   ['Timeout combo','OFFER','$9 • DRINK + APP','Dine-in only • Beer 21+ • Plus tax • Ends at final buzzer','$9','timeout']
+  ]],
+  ['Rival • opponent plays',[
+   ['Rival','NOT IN OUR HOUSE!','Denver block','✋'],
+   ['Missed FT','THANK YOU!','{opp} missed free throw','×'],
+   ['Turnover','WE’LL TAKE THAT!','{opp} turnover','↺'],
+   ['Travel','PACK YOUR BAGS!','{opp} traveling','✈'],
+   ['Airball','AIRRRRRBALL!','{opp} misses','○'],
+   ['Rival dunk','ANSWER BACK!','{opp} • Dunk +2','+2'],
+   ['Rival 3PT','LET’S GET IT BACK!','{opp} • Three-pointer +3','+3'],
+   ['Rival lead','MAKE SOME NOISE!','{opp} take the lead • Let’s go Denver!','↑'],
+   ['Rival run','MAKE SOME NOISE!','{opp} on a 6–0 run • Let’s go Denver!','!'],
+   ['Rival timeout','FEELING THE HEAT?','{opp} timeout • 6–0 run','!'],
+   ['Foul out','BYE BYE!','{opp} • Fouled out','6'],
+   ['Last miss','BETTER LUCK NEXT TIME!','{opp} misses at the horn','×']
+  ].map(([name,title,sub,mark])=>[name,'RIVAL',title,sub,mark,'rival'])]
+ ]
+ for(const [heading,items] of rows){
+  const label=document.createElement('h3'),row=document.createElement('div')
+  row.className='test-row';label.textContent=heading
+  for(const [name,kind,title,sub,mark,group] of items){
+   const button=document.createElement('button')
+   button.textContent=name;button.type='button'
+   button.onclick=()=>{
+    endTest()
+    const opponent=snapshot?.[1]?.header.competitions[0].competitors.find(t=>t.team.abbreviation!=='DEN')?.team
+    const opp=opponent?.abbreviation||snapshot?.[0]?.competitors.find(t=>t.abbr!=='DEN')?.abbr||'OPP'
+    paintEvent({kind,title,sub:sub.replace('{opp}',opp),mark,group,team:group==='rival'?opp:'DEN',color:group==='rival'?rivalColor(opponent):null},preview,opp)
+    timer=setTimeout(endTest,3600)
+   }
+   row.append(button)
+  }
+  byId('tests').append(label,row)
+ }
+}
+
 function setupOps(){
+ setupTests()
  for(const [key,name] of Object.entries(groups)){
   const label=document.createElement('label'),el=document.createElement('input')
   el.type='checkbox';el.value=key
